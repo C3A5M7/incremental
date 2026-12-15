@@ -25,8 +25,13 @@ On_cookie=0
 
 Mouse_mode=0
 
+exposant=False
+exposant_nb=0
+exposant_temp=0
+
+
 def update():
-    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode
+    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode, exposant, exposant_nb, exposant_temp
 
     FrameCount += 1
 
@@ -87,9 +92,21 @@ def update():
         if milk_Level < 104:
             milk_Level = 104
 
-    print(Cookie_nb)
-    print(milk_Level)
-    print((Cursor_x,Cursor_y))
+    if Cookie_nb > 100000:
+        exposant = True
+        exposant_temp = Cookie_nb
+        exposant_nb=0
+        while exposant_temp > 1:
+            exposant_nb+=1
+            exposant_temp=exposant_temp/10
+    
+
+
+
+
+    #print(Cookie_nb)
+    #print(milk_Level)
+    #print((Cursor_x,Cursor_y))
     #print(FrameCount)
     
     
@@ -128,7 +145,14 @@ def draw():
         pyxel.line(Cursor_x+6,0,Cursor_x+6,120,2)
         pyxel.line(0,Cursor_y,160,Cursor_y,2)
 
-    pyxel.text(16,20,str(Cookie_nb),7)
+    if exposant == True:
+        pyxel.text(20,20,str(round(Cookie_nb/(10**exposant_nb),2)),7)
+        pyxel.text(35,20,'e',7)
+        pyxel.text(40,20,str(exposant_nb),7)
+    else:
+       pyxel.text(20,20,str(Cookie_nb),7)
+
+    
 
     
 
