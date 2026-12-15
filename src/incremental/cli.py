@@ -2,15 +2,16 @@ import pyxel
 
 pyxel.init(160, 120, "Incremental", 60) # setup window
 
-pyxel.load("test.pyxres")
+pyxel.load("Sprite.pyxres")
 
-Cookie_x = 24
+Cookie_x = 16
 Cookie_y = 44
 
 Cursor_x = 80
 Cursor_y = 60
 
 milk_state = 0
+milk_Level = 120 #-1y per 1000 cookies max at 16000 cookies (the level is not lowered if you get less cookies after)
 
 clicked = False
 
@@ -23,7 +24,7 @@ Cookie_nb=0
 On_cookie=0
 
 def update():
-    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state
+    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level
 
     FrameCount += 1
 
@@ -59,21 +60,26 @@ def update():
     if Cursor_last < -10:
         Cursor_last = -10
 
-    if Cursor_x+6 > 24 and Cursor_x+6 < 56 and Cursor_y > 44 and Cursor_y < 76:
+    if Cursor_x+6 > 16 and Cursor_x+6 < 48 and Cursor_y > 44 and Cursor_y < 76:
         On_cookie = 1
     else:
         On_cookie = 0
 
     if On_cookie == 1 and Cursor_click == 1 :
-        Cookie_nb+=1
+        Cookie_nb += 1
 
-    if FrameCount %15 == 1:
+    if FrameCount % 15 == 1:
         milk_state += 1
-        if milk_state >7:
+        if milk_state > 7:
             milk_state = 0
-        print(milk_state)
 
-    #print(Cookie_nb)
+    if Cookie_nb / 1000 > 120 - milk_Level :
+        milk_Level = 120 - int(Cookie_nb / 1000)
+        if milk_Level < 104:
+            milk_Level = 104
+
+    print(Cookie_nb)
+    print(milk_Level)
     #print((Cursor_x,Cursor_y))
     #print(FrameCount)
     
@@ -94,11 +100,14 @@ def draw():
         pyxel.blt(Cursor_x, Cursor_y, 0, 32, 0, 16, 16, 0)
 
 
-    pyxel.blt(100, 100, 0, milk_state*16, 48, 16, 16, 0)
+    pyxel.blt(0, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+    pyxel.blt(16, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+    pyxel.blt(32, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+    pyxel.blt(48, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
 
-    pyxel.line(24,0,24,120,1)
+    pyxel.line(16,0,16,120,1)
     pyxel.line(0,44,160,44,1)
-    pyxel.line(56,0,56,120,1)
+    pyxel.line(48,0,48,120,1)
     pyxel.line(0,76,160,76,1)
 
     if On_cookie == 1:
