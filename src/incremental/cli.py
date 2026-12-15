@@ -1,42 +1,46 @@
 import pyxel
 
-pyxel.init(160, 120) # setup window
+pyxel.init(160, 120, "Incremental", 60) # setup window
 
-pyxel.load("test.pyxres") # load 1st sprite
+pyxel.load("test.pyxres")
 
-sprite1 = pyxel.Image(16, 16) # save bank 0 sprite to a custom Image Object
-sprite1.blt(0, 0, 0, 0, 0, 16, 16)
+Cookie_x = 70
+Cookie_y = 50
 
-sprite3 = pyxel.Image(16, 16)
-sprite3.blt(0, 0, 0, 16, 0, 16, 16)
+Cursor_x = 80
+Cursor_y = 60
 
-pyxel.load("test2.pyxres")
-
-sprite2 = pyxel.Image(16, 16)
-sprite2.blt(0, 0, 0, 0, 0, 16, 16)
-
-sprite1_x = 70
-sprite1_y = 50
-
-pyxel.cls(0) # clear screen
+Cursor_click=0
 
 def update():
-    global sprite1_x, sprite1_y
+    global Cursor_x, Cursor_y, Cursor_click
     
     if pyxel.btn(pyxel.KEY_RIGHT):
-        sprite1_x += 2
+        Cursor_x += 2
     if pyxel.btn(pyxel.KEY_LEFT):
-        sprite1_x -= 2
+        Cursor_x -= 2
     if pyxel.btn(pyxel.KEY_UP):
-        sprite1_y -= 2
+        Cursor_y -= 2
     if pyxel.btn(pyxel.KEY_DOWN):
-        sprite1_y += 2
+        Cursor_y += 2
+
+    if pyxel.btn(pyxel.KEY_C):
+        Cursor_click = 1
+        print(Cursor_click)
+    else:
+        Cursor_click = 0
+        print(Cursor_click)
 
 def draw():
-    # pyxel.blt(x, y, img, u, v, w, h, [colkey])
-    pyxel.blt(sprite1_x, sprite1_y, sprite1, 0, 0, 16, 16, 0)
-    pyxel.blt(0, 0, sprite2, 0, 0, 16, 16, 0)
-    pyxel.blt(30, 50, sprite3, 0, 0, 16, 16, 0)
+    pyxel.cls(0)
+    # pyxel.blt(x, y, img, u, v, w, h, [transparent color])
+    pyxel.blt(Cookie_x, Cookie_y, 0, 0, 0, 16, 16, 0)
+    if Cursor_click == 1:
+        pyxel.blt(Cursor_x, Cursor_y, 0, 48, 0, 16, 16, 0)
+    else:
+        pyxel.blt(Cursor_x, Cursor_y, 0, 32, 0, 16, 16, 0)
+
+    
 
 
 def main():
