@@ -119,8 +119,12 @@ def draw():
     
     if On_cookie == 1 and Cursor_last > 0 :
         pyxel.blt(Cookie_x, Cookie_y, 0, 32, 16, 32, 32, 0)
+    elif On_cookie == 1 and Cursor_last < 0:
+        pyxel.blt(Cookie_x, Cookie_y, 0, 64, 16, 32, 32, 0)
     else:
         pyxel.blt(Cookie_x, Cookie_y, 0, 0, 16, 32, 32, 0)
+
+    
     if Cursor_click == 1 or Cursor_last > 0:
         pyxel.blt(Cursor_x, Cursor_y, 0, 48, 0, 16, 16, 0)
         
@@ -133,17 +137,17 @@ def draw():
     pyxel.blt(32, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
     pyxel.blt(48, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
 
-    pyxel.line(16,0,16,120,1)
-    pyxel.line(0,44,160,44,1)
-    pyxel.line(48,0,48,120,1)
-    pyxel.line(0,76,160,76,1)
+    #pyxel.line(16,0,16,120,1)
+    #pyxel.line(0,44,160,44,1)
+    #pyxel.line(48,0,48,120,1)
+    #pyxel.line(0,76,160,76,1)
 
-    if On_cookie == 1:
-        pyxel.line(Cursor_x+6,0,Cursor_x+6,120,11)
-        pyxel.line(0,Cursor_y,160,Cursor_y,11)
-    else:
-        pyxel.line(Cursor_x+6,0,Cursor_x+6,120,2)
-        pyxel.line(0,Cursor_y,160,Cursor_y,2)
+    #if On_cookie == 1:
+        #pyxel.line(Cursor_x+6,0,Cursor_x+6,120,11)
+        #pyxel.line(0,Cursor_y,160,Cursor_y,11)
+    #else:
+        #pyxel.line(Cursor_x+6,0,Cursor_x+6,120,2)
+        #pyxel.line(0,Cursor_y,160,Cursor_y,2)
 
     if exposant == True:
         pyxel.text(20,20,str(round(Cookie_nb/(10**exposant_nb),2)),7)
