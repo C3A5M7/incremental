@@ -10,13 +10,14 @@ Cookie_y = 50
 Cursor_x = 80
 Cursor_y = 60
 
+clicked = False
 
 Cursor_click=0
-
+Cursor_last=25
 Cookie_nb=0
 
 def update():
-    global Cursor_x, Cursor_y, Cursor_click,Cursor_click_Last_frame
+    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last
     
     if pyxel.btn(pyxel.KEY_RIGHT):
         Cursor_x += 2
@@ -36,19 +37,28 @@ def update():
             Cursor_y =104
 
 
-    if pyxel.btn(pyxel.KEY_C):
+    if pyxel.btnp(pyxel.KEY_C):
         Cursor_click = 1
+        Cursor_last = 15
+        
     else:
         Cursor_click = 0
 
+    Cursor_last -=1
+
+    print(Cursor_last)
+
+    if Cursor_last < -10:
+        Cursor_last = -10
     
 
 def draw():
     pyxel.cls(0)
     # pyxel.blt(x, y, img, u, v, w, h, [transparent color])
     pyxel.blt(Cookie_x, Cookie_y, 0, 0, 0, 16, 16, 0)
-    if Cursor_click == 1:
+    if Cursor_click == 1 or Cursor_last > 0:
         pyxel.blt(Cursor_x, Cursor_y, 0, 48, 0, 16, 16, 0)
+        
     else:
         pyxel.blt(Cursor_x, Cursor_y, 0, 32, 0, 16, 16, 0)
 
