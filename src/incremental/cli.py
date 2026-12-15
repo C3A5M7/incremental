@@ -23,30 +23,39 @@ Cookie_nb=0
 
 On_cookie=0
 
+Mouse_mode=0
+
 def update():
-    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level
+    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode
 
     FrameCount += 1
 
     if FrameCount > 60:
         FrameCount = 1
+
+
+    if Mouse_mode == 1:
+        Cursor_x = pyxel.MOUSE_POS_X
+        Cursor_y = pyxel.MOUSE_POS_Y
+    else:
+        if pyxel.btn(pyxel.KEY_RIGHT):
+            Cursor_x += 2
+            if Cursor_x > 144:
+                Cursor_x =144
+        if pyxel.btn(pyxel.KEY_LEFT):
+            Cursor_x -= 2
+            if Cursor_x < 1:
+                Cursor_x =1
+        if pyxel.btn(pyxel.KEY_UP):
+            Cursor_y -= 2
+            if Cursor_y < 1:
+                Cursor_y =1
+        if pyxel.btn(pyxel.KEY_DOWN):
+            Cursor_y += 2
+            if Cursor_y > 104:
+                Cursor_y =104
+
     
-    if pyxel.btn(pyxel.KEY_RIGHT):
-        Cursor_x += 2
-        if Cursor_x > 144:
-            Cursor_x =144
-    if pyxel.btn(pyxel.KEY_LEFT):
-        Cursor_x -= 2
-        if Cursor_x < 1:
-            Cursor_x =1
-    if pyxel.btn(pyxel.KEY_UP):
-        Cursor_y -= 2
-        if Cursor_y < 1:
-            Cursor_y =1
-    if pyxel.btn(pyxel.KEY_DOWN):
-        Cursor_y += 2
-        if Cursor_y > 104:
-            Cursor_y =104
 
 
     if pyxel.btnp(pyxel.KEY_C):
@@ -80,13 +89,15 @@ def update():
 
     print(Cookie_nb)
     print(milk_Level)
-    #print((Cursor_x,Cursor_y))
+    print((Cursor_x,Cursor_y))
     #print(FrameCount)
     
     
 
 def draw():
     pyxel.cls(0)
+
+    pyxel.bltm(0,0,0,0,0,160,120)
     # pyxel.blt(x, y, img, u, v, w, h, [transparent color])
     
     if On_cookie == 1 and Cursor_last > 0 :
@@ -116,6 +127,8 @@ def draw():
     else:
         pyxel.line(Cursor_x+6,0,Cursor_x+6,120,2)
         pyxel.line(0,Cursor_y,160,Cursor_y,2)
+
+    pyxel.text(16,20,str(Cookie_nb),7)
 
     
 
