@@ -41,10 +41,6 @@ Bank=0
 Temple=0
 Wizard_tower=0
 Shipement=0
-Alchemy_lab=0
-Portal=0
-Time_machine=0
-Antimatter_condenser=0
 
 #Building Price (from the wiki)
 Clicker_price=15
@@ -56,10 +52,6 @@ Bank_price=1400000
 Temple_price=20000000
 Wizard_tower_price=330000000
 Shipement_price=5100000000
-Alchemy_lab_price=75000000000
-Portal_price=1000000000000
-Time_machine_price=14000000000000
-Antimatter_condenser_price=170000000000000
 
 
 
@@ -76,10 +68,7 @@ Bank_mult=1
 Temple_mult=1
 Wizard_tower_mult=1
 Shipement_mult=1
-Alchemy_lab_mult=1
-Portal_mult=1
-Time_machine_mult=1
-Antimatter_condenser_mult=1
+
 
 
 def update():
