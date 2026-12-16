@@ -20,6 +20,7 @@ FrameCount = 1
 Cursor_click=0
 Cursor_last=0 #the number of frame the cursor stay in the clicked position (only graphic)
 Cookie_nb=0
+CookiePerSecond=0
 
 On_cookie=0
 
@@ -30,8 +31,59 @@ exposant_nb=0
 exposant_temp=0
 
 
+#Building
+Clicker=0
+Grandma=0
+Farm=0
+Mine=0
+Factory=0
+Bank=0
+Temple=0
+Wizard_tower=0
+Shipement=0
+Alchemy_lab=0
+Portal=0
+Time_machine=0
+Antimatter_condenser=0
+
+#Building Price (from the wiki)
+Clicker_price=15
+Grandma_price=100
+Farm_price=1100
+Mine_price=12000
+Factory_price=130000
+Bank_price=1400000
+Temple_price=20000000
+Wizard_tower_price=330000000
+Shipement_price=5100000000
+Alchemy_lab_price=75000000000
+Portal_price=1000000000000
+Time_machine_price=14000000000000
+Antimatter_condenser_price=170000000000000
+
+
+
+
+
+
+#Upgrade for Building(Multiplier)
+Clicker_mult=1
+Grandma_mult=1
+Farm_mult=1
+Mine_mult=1
+Factory_mult=1
+Bank_mult=1
+Temple_mult=1
+Wizard_tower_mult=1
+Shipement_mult=1
+Alchemy_lab_mult=1
+Portal_mult=1
+Time_machine_mult=1
+Antimatter_condenser_mult=1
+
+
 def update():
-    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode, exposant, exposant_nb, exposant_temp
+    global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode, exposant, exposant_nb, exposant_temp, CookiePerSecond
 
     FrameCount += 1
 
