@@ -150,11 +150,11 @@ def draw():
         #pyxel.line(0,Cursor_y,160,Cursor_y,2)
 
     if exposant == True:
-        pyxel.text(20,20,str(round(Cookie_nb/(10**exposant_nb),2)),7)
-        pyxel.text(35,20,'e',7)
-        pyxel.text(40,20,str(exposant_nb),7)
+        pyxel.text(20,22,str(round(Cookie_nb/(10**exposant_nb),2)),7)
+        pyxel.text(35,22,'e',7)
+        pyxel.text(40,22,str(exposant_nb),7)
     else:
-       pyxel.text(20,20,str(Cookie_nb),7)
+       pyxel.text(20,22,str(Cookie_nb),7)
 
     
 
