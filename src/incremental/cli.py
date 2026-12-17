@@ -85,9 +85,9 @@ def buyable(building,building_price):
     global Cookie_nb
     if building_price <= Cookie_nb :
         Cookie_nb = Cookie_nb - building_price
-        return building+1
+        return building+1, int(building_price*1.15)
     else:
-        return building
+        return building, building_price
     
 
 
@@ -128,51 +128,51 @@ def update():
         elif Upgrade_menu == 1:
             Upgrade_menu = 0
     
+    if Upgrade_menu == 1:
+        if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 16 and Cursor_y < 32:
+            On_Clicker = 1
+        else:
+            On_Clicker = 0
 
-    if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 16 and Cursor_y < 32:
-        On_Clicker = 1
-    else:
-        On_Clicker = 0
+        if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 40 and Cursor_y < 56:
+            On_Grandma = 1
+        else:
+            On_Grandma = 0
 
-    if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 40 and Cursor_y < 56:
-        On_Grandma = 1
-    else:
-        On_Grandma = 0
+        if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 64 and Cursor_y < 80:
+            On_Farm = 1
+        else:
+            On_Farm = 0
 
-    if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 64 and Cursor_y < 80:
-        On_Farm = 1
-    else:
-        On_Farm = 0
+        if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 88 and Cursor_y < 104:
+            On_Mine = 1
+        else:
+            On_Mine = 0
 
-    if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 88 and Cursor_y < 104:
-        On_Mine = 1
-    else:
-        On_Mine = 0
+        if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 16 and Cursor_y < 32:
+            On_Factory = 1
+        else:
+            On_Factory = 0
 
-    if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 16 and Cursor_y < 32:
-        On_Factory = 1
-    else:
-        On_Factory = 0
+        if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 40 and Cursor_y < 56:
+            On_Bank = 1
+        else:
+            On_Bank = 0
 
-    if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 40 and Cursor_y < 56:
-        On_Bank = 1
-    else:
-        On_Bank = 0
+        if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 64 and Cursor_y < 80:
+            On_Temple = 1
+        else:
+            On_Temple = 0
 
-    if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 64 and Cursor_y < 80:
-        On_Temple = 1
-    else:
-        On_Temple = 0
+        if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 88 and Cursor_y < 104:
+            On_Wizard_tower = 1
+        else:
+            On_Wizard_tower = 0
 
-    if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 88 and Cursor_y < 104:
-        On_Wizard_tower = 1
-    else:
-        On_Wizard_tower = 0
-
-    if Cursor_x+6 > 112 and Cursor_x+6 < 104 and Cursor_y > 92 and Cursor_y < 108:
-        On_Shipement = 1
-    else:
-        On_Shipement = 0
+        if Cursor_x+6 > 112 and Cursor_x+6 < 104 and Cursor_y > 92 and Cursor_y < 108:
+            On_Shipement = 1
+        else:
+            On_Shipement = 0
 
 
     
@@ -215,29 +215,30 @@ def update():
             exposant_nb+=1
             exposant_temp=exposant_temp/10
 
-    if On_Clicker == 1 and Cursor_click == 1:
-        Clicker = buyable(Clicker,Clicker_price)
+    if Upgrade_menu == 1:
+        if On_Clicker == 1 and Cursor_click == 1:
+            Clicker ,Clicker_price = buyable(Clicker,Clicker_price)
 
-    if On_Grandma == 1 and Cursor_click == 1:
-            Clicker = buyable(Grandma,Grandma_price)
+        if On_Grandma == 1 and Cursor_click == 1:
+            Grandma , Grandma_price = buyable(Grandma,Grandma_price)
 
-    if On_Farm == 1 and Cursor_click == 1:
-            Clicker = buyable(Farm,Farm_price)
+        if On_Farm == 1 and Cursor_click == 1:
+            Farm , Farm_price = buyable(Farm,Farm_price)
 
-    if On_Mine == 1 and Cursor_click == 1:
-            Clicker = buyable(Mine,Mine_price)
+        if On_Mine == 1 and Cursor_click == 1:
+            Mine , Mine_price= buyable(Mine,Mine_price)
 
-    if On_Factory == 1 and Cursor_click == 1:
-            Clicker = buyable(Factory,Factory_price)
+        if On_Factory == 1 and Cursor_click == 1:
+            Factory , Factory_price= buyable(Factory,Factory_price)
 
-    if On_Bank == 1 and Cursor_click == 1:
-            Clicker = buyable(Bank,Bank_price)
+        if On_Bank == 1 and Cursor_click == 1:
+            Bank , Bank_price= buyable(Bank,Bank_price)
 
-    if On_Temple == 1 and Cursor_click == 1:
-            Clicker = buyable(Temple,Temple_price)
+        if On_Temple == 1 and Cursor_click == 1:
+            Temple , Temple_price = buyable(Temple,Temple_price)
 
-    if On_Wizard_tower == 1 and Cursor_click == 1:
-            Clicker = buyable(Wizard_tower,Wizard_tower_price)
+        if On_Wizard_tower == 1 and Cursor_click == 1:
+            Wizard_tower , Wizard_tower_price= buyable(Wizard_tower,Wizard_tower_price)
 
 
     
@@ -249,7 +250,7 @@ def update():
     #print(milk_Level)
     print((Cursor_x,Cursor_y))
     #print(FrameCount)
-    print(Upgrade_menu)
+    print(Clicker)
     
     
 
