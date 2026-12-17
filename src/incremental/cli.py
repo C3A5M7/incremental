@@ -230,7 +230,7 @@ def update():
     else:
         On_cookie = 0
 
-    if On_cookie == 1 and Cursor_click == 1 :
+    if On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0:
         Cookie_nb += 1
 
     if FrameCount % 15 == 1:
