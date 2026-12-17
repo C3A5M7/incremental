@@ -19,7 +19,7 @@ FrameCount = 1
 
 Cursor_click=0
 Cursor_last=0 #the number of frame the cursor stay in the clicked position (only graphic)
-Cookie_nb=0
+Cookie_nb=100000
 CookiePerSecond=0
 
 On_cookie=0
@@ -29,6 +29,8 @@ Mouse_mode=1
 exposant=False
 exposant_nb=0
 exposant_temp=0
+
+On_settings=0
 
 
 #Building
@@ -103,7 +105,7 @@ def update():
     global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode, exposant, exposant_nb, exposant_temp, CookiePerSecond
     global Clicker, Grandma, Farm, Mine, Factory, Bank, Temple, Wizard_tower, Shipement, Clicker_price, Grandma_price, Farm_price, Mine_price, Factory_price, Bank_price, Temple_price, Wizard_tower_price, Shipement_price
     global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
-    global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu
+    global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings
     FrameCount += 1
 
     if FrameCount > 60:
@@ -135,6 +137,18 @@ def update():
             Upgrade_menu = 1
         elif Upgrade_menu == 1:
             Upgrade_menu = 0
+
+    if pyxel.btnp(pyxel.KEY_M):
+        if Mouse_mode == 0:
+            Mouse_mode = 1
+        elif Mouse_mode == 1:
+            Mouse_mode = 0
+
+    if Upgrade_menu == 0:
+        if Cursor_x+6 > 0 and Cursor_x+6 < 16 and Cursor_y > 0 and Cursor_y < 16:
+            On_settings = 1
+        else:
+            On_settings = 0
     
     if Upgrade_menu == 1:
         if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 16 and Cursor_y < 32:
@@ -222,6 +236,8 @@ def update():
         while exposant_temp > 1:
             exposant_nb+=1
             exposant_temp=exposant_temp/10
+    else:
+        exposant = False
 
     if Upgrade_menu == 1:
         if On_Clicker == 1 and Cursor_click == 1:
@@ -258,7 +274,7 @@ def update():
     #print(milk_Level)
     print((Cursor_x,Cursor_y))
     #print(FrameCount)
-    print(Clicker)
+    print(On_settings)
     
     
 
@@ -286,6 +302,9 @@ def draw():
         pyxel.blt(16, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
         pyxel.blt(32, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
         pyxel.blt(48, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+        pyxel.blt(64, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+        pyxel.blt(80, milk_Level, 0, milk_state*16, 48, 10, 16, 0)
+
 
         if exposant == True:
             pyxel.text(21,23,str(round(Cookie_nb/(10**exposant_nb),2)),0)
@@ -369,6 +388,9 @@ def draw():
         else:
             pyxel.blt(112, 92, 0, 16, 128, 16, 16, 0)
         pyxel.text(100,98,str(Shipement),7)
+
+    if On_settings == 1:
+        pyxel.blt(0, 0, 0, 64, 128, 16, 16, 15)
 
         
 
