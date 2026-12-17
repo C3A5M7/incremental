@@ -81,6 +81,15 @@ On_Shipement=0
 
 Upgrade_menu=0
 
+def buyable(building,building_price):
+    global Cookie_nb
+    if building_price <= Cookie_nb :
+        Cookie_nb = Cookie_nb - building_price
+        return building+1
+    else:
+        return building
+    
+
 
 def update():
     global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode, exposant, exposant_nb, exposant_temp, CookiePerSecond
@@ -205,6 +214,32 @@ def update():
         while exposant_temp > 1:
             exposant_nb+=1
             exposant_temp=exposant_temp/10
+
+    if On_Clicker == 1 and Cursor_click == 1:
+        Clicker = buyable(Clicker,Clicker_price)
+
+    if On_Grandma == 1 and Cursor_click == 1:
+            Clicker = buyable(Grandma,Grandma_price)
+
+    if On_Farm == 1 and Cursor_click == 1:
+            Clicker = buyable(Farm,Farm_price)
+
+    if On_Mine == 1 and Cursor_click == 1:
+            Clicker = buyable(Mine,Mine_price)
+
+    if On_Factory == 1 and Cursor_click == 1:
+            Clicker = buyable(Factory,Factory_price)
+
+    if On_Bank == 1 and Cursor_click == 1:
+            Clicker = buyable(Bank,Bank_price)
+
+    if On_Temple == 1 and Cursor_click == 1:
+            Clicker = buyable(Temple,Temple_price)
+
+    if On_Wizard_tower == 1 and Cursor_click == 1:
+            Clicker = buyable(Wizard_tower,Wizard_tower_price)
+
+
     
 
 
