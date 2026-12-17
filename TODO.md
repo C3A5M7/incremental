@@ -1,8 +1,8 @@
 - [ ] Add Bonus
 - [ ] Add Upgrade
-- [ ] Add Building
+- [X] Add Building
 - [ ] Add Golden Cookies
-- [ ] Add Scroll to building menu
-- [ ] Make an Upgrade Menu
+- [X] Make an Upgrade Menu
 - [ ] Make A Setting Menu
-- [ ] Add milk norder when arise
+- [X] Add milk border when arise
+- [ ] Fix text in the Upgrade Menu
