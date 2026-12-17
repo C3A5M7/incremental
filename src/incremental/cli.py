@@ -31,6 +31,7 @@ exposant_nb=0
 exposant_temp=0
 
 On_settings=0
+On_Upgrade_bag=0
 
 
 #Building
@@ -90,6 +91,7 @@ On_Wizard_tower=0
 On_Shipement=0
 
 Upgrade_menu=0
+Setting_menu=0
 
 def buyable(building,building_price):
     global Cookie_nb
@@ -105,7 +107,7 @@ def update():
     global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode, exposant, exposant_nb, exposant_temp, CookiePerSecond
     global Clicker, Grandma, Farm, Mine, Factory, Bank, Temple, Wizard_tower, Shipement, Clicker_price, Grandma_price, Farm_price, Mine_price, Factory_price, Bank_price, Temple_price, Wizard_tower_price, Shipement_price
     global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
-    global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings
+    global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu
     FrameCount += 1
 
     if FrameCount > 60:
@@ -132,9 +134,10 @@ def update():
             Cursor_y += 2
             if Cursor_y > 104:
                 Cursor_y =104
-    if pyxel.btnp(pyxel.KEY_E):
+    if pyxel.btnp(pyxel.KEY_E) or On_Upgrade_bag == 1 and Cursor_click == 1  or On_Upgrade_bag == 2 and Cursor_click == 1:
         if Upgrade_menu == 0:
             Upgrade_menu = 1
+            On_Upgrade_bag = 0
         elif Upgrade_menu == 1:
             Upgrade_menu = 0
 
@@ -149,6 +152,17 @@ def update():
             On_settings = 1
         else:
             On_settings = 0
+    if Upgrade_menu == 0:
+        if Cursor_x+6 > 143 and Cursor_x+6 < 160 and Cursor_y > 100 and Cursor_y < 120:
+            On_Upgrade_bag = 1
+        else:
+            On_Upgrade_bag = 0
+
+    if Upgrade_menu == 1:
+            if Cursor_x+6 > 143 and Cursor_x+6 < 160 and Cursor_y > 100 and Cursor_y < 120:
+                On_Upgrade_bag = 2
+            else:
+                On_Upgrade_bag = 0
     
     if Upgrade_menu == 1:
         if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 16 and Cursor_y < 32:
@@ -274,7 +288,7 @@ def update():
     #print(milk_Level)
     print((Cursor_x,Cursor_y))
     #print(FrameCount)
-    print(On_settings)
+    print(On_Upgrade_bag)
     
     
 
@@ -391,6 +405,12 @@ def draw():
 
     if On_settings == 1:
         pyxel.blt(0, 0, 0, 64, 128, 16, 16, 15)
+
+    if On_Upgrade_bag == 1:
+        pyxel.blt(144, 104, 0, 96, 128, 16, 16, 15)
+
+    if On_Upgrade_bag == 2:
+            pyxel.blt(144, 104, 0, 96, 144, 16, 16, 15)
 
         
 
