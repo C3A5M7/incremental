@@ -345,11 +345,18 @@ def draw():
             pyxel.blt(16, 16, 0, 32, 128, 16, 16, 0)
         else:
             pyxel.blt(16, 16, 0, 16, 128, 16, 16, 0)
-        pyxel.text(100,22,str(Clicker),7)
+
+        pyxel.text(41,19,"x",0)
+        pyxel.text(46,19,str(Clicker),0)
+        pyxel.text(40,18,"x",7)
+        pyxel.text(45,18,str(Clicker),7)
         if Cookie_nb >= Clicker_price:
-            pyxel.text(100,30,str(Clicker_price),3)
+            pyxel.text(41,27,str(Clicker_price),0)
+            pyxel.text(40,26,str(Clicker_price),11)
         else:
-            pyxel.text(100,30,str(Clicker_price),8)
+            pyxel.text(41,27,str(Clicker_price),0)
+            pyxel.text(40,26,str(Clicker_price),8)
+        
 
 
 
@@ -359,50 +366,122 @@ def draw():
             pyxel.blt(16, 40, 0, 32, 128, 16, 16, 0)
         else:
             pyxel.blt(16, 40, 0, 16, 128, 16, 16, 0)
-        pyxel.text(124,26,str(Grandma),7)
+
+        pyxel.text(41,43,"x",0)
+        pyxel.text(46,43,str(Grandma),0)
+        pyxel.text(40,42,"x",7)
+        pyxel.text(45,42,str(Grandma),7)
+        if Cookie_nb >= Grandma_price:
+            pyxel.text(41,51,str(Grandma_price),0)
+            pyxel.text(40,50,str(Grandma_price),11)
+        else:
+            pyxel.text(41,51,str(Grandma_price),0)
+            pyxel.text(40,50,str(Grandma_price),8)
+        
 
         if On_Farm == 1:
             pyxel.blt(16, 64, 0, 32, 128, 16, 16, 0)
         else:
             pyxel.blt(16, 64, 0, 16, 128, 16, 16, 0)
-        pyxel.text(100,44,str(Farm),7)
+
+        pyxel.text(41,67,"x",0)
+        pyxel.text(46,67,str(Farm),0)
+        pyxel.text(40,66,"x",7)
+        pyxel.text(45,66,str(Farm),7)
+        if Cookie_nb >= Farm_price:
+            pyxel.text(41,75,str(Farm_price),0)
+            pyxel.text(40,74,str(Farm_price),11)
+        else:
+            pyxel.text(41,75,str(Farm_price),0)
+            pyxel.text(40,74,str(Farm_price),8)
 
         if On_Mine == 1:
             pyxel.blt(16, 88, 0, 32, 128, 16, 16, 0)
         else:
             pyxel.blt(16, 88, 0, 16, 128, 16, 16, 0)
-        pyxel.text(100,44,str(Mine),7)
+
+        pyxel.text(41,91,"x",0)
+        pyxel.text(46,91,str(Mine),0)
+        pyxel.text(40,90,"x",7)
+        pyxel.text(45,90,str(Mine),7)
+        if Cookie_nb >= Mine_price:
+            pyxel.text(41,99,str(Mine_price),0)
+            pyxel.text(40,98,str(Mine_price),11)
+        else:
+            pyxel.text(41,99,str(Mine_price),0)
+            pyxel.text(40,98,str(Mine_price),8)
 
 
         if On_Factory == 1:
             pyxel.blt(88, 16, 0, 32, 128, 16, 16, 0)
         else:
             pyxel.blt(88, 16, 0, 16, 128, 16, 16, 0)
-        pyxel.text(100,62,str(Factory),7)
+
+        pyxel.text(113,19,"x",0)
+        pyxel.text(118,19,str(Factory),0)
+        pyxel.text(112,18,"x",7)
+        pyxel.text(117,18,str(Factory),7)
+        if Cookie_nb >= Factory_price:
+            pyxel.text(113,27,str(Factory_price),0)
+            pyxel.text(112,26,str(Factory_price),11)
+        else:
+            pyxel.text(113,27,str(Factory_price),0)
+            pyxel.text(112,26,str(Factory_price),8)
+
 
         if On_Bank == 1:
             pyxel.blt(88, 40, 0, 32, 128, 16, 16, 0)
         else:
             pyxel.blt(88, 40, 0, 16, 128, 16, 16, 0)
-        pyxel.text(100,62,str(Bank),7)
+
+        pyxel.text(113,43,"x",0)
+        pyxel.text(118,43,str(Bank),0)
+        pyxel.text(112,42,"x",7)
+        pyxel.text(117,42,str(Bank),7)
+        if Cookie_nb >= Bank_price:
+            pyxel.text(113,51,str(Bank_price),0)
+            pyxel.text(112,50,str(Bank_price),11)
+        else:
+            pyxel.text(113,51,str(Bank_price),0)
+            pyxel.text(112,50,str(Bank_price),8)
 
         if On_Temple == 1:
             pyxel.blt(88, 64, 0, 32, 128, 16, 16, 0)
         else:
             pyxel.blt(88, 64, 0, 16, 128, 16, 16, 0)
-        pyxel.text(100,80,str(Temple),7)
+
+        pyxel.text(113,67,"x",0)
+        pyxel.text(118,66,str(Temple),0)
+        pyxel.text(112,67,"x",7)
+        pyxel.text(117,66,str(Temple),7)
+        if Cookie_nb >= Temple_price:
+            pyxel.text(113,75,str(Temple_price),0)
+            pyxel.text(112,74,str(Temple_price),11)
+        else:
+            pyxel.text(113,75,str(Temple_price),0)
+            pyxel.text(112,74,str(Temple_price),8)
 
         if On_Wizard_tower == 1:
             pyxel.blt(88, 88, 0, 32, 128, 16, 16, 0)
         else:
             pyxel.blt(88, 88, 0, 16, 128, 16, 16, 0)
-        pyxel.text(100,80,str(Wizard_tower),7)
 
-        if On_Shipement == 1:
-            pyxel.blt(112, 92, 0, 32, 128, 16, 16, 0)
+        pyxel.text(113,91,"x",0)
+        pyxel.text(118,91,str(Wizard_tower),0)
+        pyxel.text(112,90,"x",7)
+        pyxel.text(117,90,str(Wizard_tower),7)
+        if Cookie_nb >= Wizard_tower_price:
+            pyxel.text(113,99,str(Wizard_tower_price),0)
+            pyxel.text(112,98,str(Wizard_tower_price),11)
         else:
-            pyxel.blt(112, 92, 0, 16, 128, 16, 16, 0)
-        pyxel.text(100,98,str(Shipement),7)
+            pyxel.text(113,99,str(Wizard_tower_price),0)
+            pyxel.text(112,98,str(Wizard_tower_price),8)
+
+        #if On_Shipement == 1:
+            #pyxel.blt(112, 92, 0, 32, 128, 16, 16, 0)
+        #else:
+            #pyxel.blt(112, 92, 0, 16, 128, 16, 16, 0)
+        #pyxel.text(100,98,str(Shipement),7)
 
     if On_settings == 1:
         pyxel.blt(0, 0, 0, 64, 128, 16, 16, 15)
