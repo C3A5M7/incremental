@@ -24,7 +24,7 @@ CookiePerSecond=0
 
 On_cookie=0
 
-Mouse_mode=0
+Mouse_mode=1
 
 exposant=False
 exposant_nb=0
@@ -53,8 +53,16 @@ Temple_price=20000000
 Wizard_tower_price=330000000
 Shipement_price=5100000000
 
-
-
+#Base Cookies per second per building
+Clicker_CPS=0.1
+Grandma_CPS=1
+Farm_CPS=8
+Mine_CPS=47
+Factory_CPS=260
+Bank_CPS=1400
+Temple_CPS=7800
+Wizard_tower_CPS=44000
+Shipement_CPS=260000
 
 
 
@@ -103,8 +111,8 @@ def update():
 
 
     if Mouse_mode == 1:
-        Cursor_x = pyxel.MOUSE_POS_X
-        Cursor_y = pyxel.MOUSE_POS_Y
+        Cursor_x = pyxel.mouse_x - 6
+        Cursor_y = pyxel.mouse_y - 2
     else:
         if pyxel.btn(pyxel.KEY_RIGHT):
             Cursor_x += 2
@@ -178,7 +186,7 @@ def update():
     
 
 
-    if pyxel.btnp(pyxel.KEY_C):
+    if pyxel.btnp(pyxel.KEY_C) or pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT) :
         Cursor_click = 1
         Cursor_last = 6
     else:
