@@ -5,5 +5,5 @@
 - [X] Make an Upgrade Menu
 - [ ] Make A Setting Menu
 - [X] Add milk border when arise
-- [ ] Fix text in the Upgrade Menu
+- [X] Fix text in the Upgrade Menu
 - [ ] Make Building give cookies

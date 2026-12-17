@@ -19,7 +19,7 @@ FrameCount = 1
 
 Cursor_click=0
 Cursor_last=0 #the number of frame the cursor stay in the clicked position (only graphic)
-Cookie_nb=100000
+Cookie_nb=0
 CookiePerSecond=0
 
 On_cookie=0
@@ -69,6 +69,8 @@ Shipement_CPS=260000
 
 
 
+
+
 #Upgrade for Building(Multiplier)
 Clicker_mult=1
 Grandma_mult=1
@@ -93,6 +95,8 @@ On_Shipement=0
 Upgrade_menu=0
 Setting_menu=0
 
+Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
+
 def buyable(building,building_price):
     global Cookie_nb
     if building_price <= Cookie_nb :
@@ -100,6 +104,9 @@ def buyable(building,building_price):
         return building+1, int(building_price*1.15)
     else:
         return building, building_price
+def Update_Cookies(Tot_Cps):
+    global Cookie_nb
+    Cookie_nb = Cookie_nb + Tot_Cps/60 #Refresh rate 
     
 
 
@@ -107,7 +114,7 @@ def update():
     global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode, exposant, exposant_nb, exposant_temp, CookiePerSecond
     global Clicker, Grandma, Farm, Mine, Factory, Bank, Temple, Wizard_tower, Shipement, Clicker_price, Grandma_price, Farm_price, Mine_price, Factory_price, Bank_price, Temple_price, Wizard_tower_price, Shipement_price
     global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
-    global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu
+    global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu, Total_CPS
     FrameCount += 1
 
     if FrameCount > 60:
@@ -278,6 +285,9 @@ def update():
         if On_Wizard_tower == 1 and Cursor_click == 1:
             Wizard_tower , Wizard_tower_price= buyable(Wizard_tower,Wizard_tower_price)
 
+    Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
+    Update_Cookies(Total_CPS)
+
 
     
 
@@ -288,7 +298,7 @@ def update():
     #print(milk_Level)
     print((Cursor_x,Cursor_y))
     #print(FrameCount)
-    print(On_Upgrade_bag)
+    print(Total_CPS)
     
     
 
@@ -321,16 +331,16 @@ def draw():
 
         if Upgrade_menu == 0:
             if exposant == True:
-                pyxel.text(21,23,str(round(Cookie_nb/(10**exposant_nb),2)),0)
+                pyxel.text(21,23,str(round(int(Cookie_nb)/(10**exposant_nb),2)),0)
                 pyxel.text(36,23,'e',0)
                 pyxel.text(41,23,str(exposant_nb),0)
                     
-                pyxel.text(20,22,str(round(Cookie_nb/(10**exposant_nb),2)),7)
+                pyxel.text(20,22,str(round(int(Cookie_nb)/(10**exposant_nb),2)),7)
                 pyxel.text(35,22,'e',7)
                 pyxel.text(40,22,str(exposant_nb),7)
             else:
-                pyxel.text(21,23,str(Cookie_nb),0)
-                pyxel.text(20,22,str(Cookie_nb),7)
+                pyxel.text(21,23,str(int(Cookie_nb)),0)
+                pyxel.text(20,22,str(int(Cookie_nb)),7)
         
 
         pyxel.text(119,11,"Stats",0)
@@ -494,16 +504,16 @@ def draw():
 
     if Upgrade_menu == 1:
         if exposant == True:
-            pyxel.text(21,6,str(round(Cookie_nb/(10**exposant_nb),2)),0)
+            pyxel.text(21,6,str(round(int(Cookie_nb)/(10**exposant_nb),2)),0)
             pyxel.text(36,6,'e',0)
             pyxel.text(41,6,str(exposant_nb),0)
                 
-            pyxel.text(20,5,str(round(Cookie_nb/(10**exposant_nb),2)),7)
+            pyxel.text(20,5,str(round(int(Cookie_nb)/(10**exposant_nb),2)),7)
             pyxel.text(35,5,'e',7)
             pyxel.text(40,5,str(exposant_nb),7)
         else:
-            pyxel.text(21,6,str(Cookie_nb),0)
-            pyxel.text(20,5,str(Cookie_nb),7)
+            pyxel.text(21,6,str(int(Cookie_nb)),0)
+            pyxel.text(20,5,str(int(Cookie_nb)),7)
 
         
 
