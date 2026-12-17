@@ -6,3 +6,4 @@
 - [ ] Make A Setting Menu
 - [X] Add milk border when arise
 - [ ] Fix text in the Upgrade Menu
+- [ ] Make Building give cookies
