@@ -69,11 +69,24 @@ Temple_mult=1
 Wizard_tower_mult=1
 Shipement_mult=1
 
+On_Clicker=0
+On_Grandma=0
+On_Farm=0
+On_Mine=0
+On_Factory=0
+On_Bank=0
+On_Temple=0
+On_Wizard_tower=0
+On_Shipement=0
+
+Upgrade_menu=0
 
 
 def update():
     global Cursor_x, Cursor_y, Cursor_click, clicked, Cursor_last, On_cookie, Cookie_nb, FrameCount, milk_state, milk_Level, Mouse_mode, exposant, exposant_nb, exposant_temp, CookiePerSecond
-
+    global Clicker, Grandma, Farm, Mine, Factory, Bank, Temple, Wizard_tower, Shipement, Clicker_price, Grandma_price, Farm_price, Mine_price, Factory_price, Bank_price, Temple_price, Wizard_tower_price, Shipement_price
+    global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
+    global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu
     FrameCount += 1
 
     if FrameCount > 60:
@@ -100,6 +113,58 @@ def update():
             Cursor_y += 2
             if Cursor_y > 104:
                 Cursor_y =104
+    if pyxel.btnp(pyxel.KEY_E):
+        if Upgrade_menu == 0:
+            Upgrade_menu = 1
+        elif Upgrade_menu == 1:
+            Upgrade_menu = 0
+    
+
+    if Cursor_x+6 > 112 and Cursor_x+6 < 128 and Cursor_y > 20 and Cursor_y < 36:
+        On_Clicker = 1
+    else:
+        On_Clicker = 0
+
+    if Cursor_x+6 > 136 and Cursor_x+6 < 156 and Cursor_y > 20 and Cursor_y < 36:
+        On_Grandma = 1
+    else:
+        On_Grandma = 0
+
+    if Cursor_x+6 > 112 and Cursor_x+6 < 128 and Cursor_y > 38 and Cursor_y < 54:
+        On_Farm = 1
+    else:
+        On_Farm = 0
+
+    if Cursor_x+6 > 136 and Cursor_x+6 < 156 and Cursor_y > 38 and Cursor_y < 54:
+        On_Mine = 1
+    else:
+        On_Mine = 0
+
+    if Cursor_x+6 > 112 and Cursor_x+6 < 128 and Cursor_y > 56 and Cursor_y < 72:
+        On_Factory = 1
+    else:
+        On_Factory = 0
+
+    if Cursor_x+6 > 136 and Cursor_x+6 < 156 and Cursor_y > 56 and Cursor_y < 72:
+        On_Bank = 1
+    else:
+        On_Bank = 0
+
+    if Cursor_x+6 > 112 and Cursor_x+6 < 128 and Cursor_y > 74 and Cursor_y < 90:
+        On_Temple = 1
+    else:
+        On_Temple = 0
+
+    if Cursor_x+6 > 136 and Cursor_x+6 < 156 and Cursor_y > 74 and Cursor_y < 90:
+        On_Wizard_tower = 1
+    else:
+        On_Wizard_tower = 0
+
+    if Cursor_x+6 > 112 and Cursor_x+6 < 128 and Cursor_y > 92 and Cursor_y < 108:
+        On_Shipement = 1
+    else:
+        On_Shipement = 0
+
 
     
 
@@ -147,36 +212,113 @@ def update():
 
     #print(Cookie_nb)
     #print(milk_Level)
-    #print((Cursor_x,Cursor_y))
+    print((Cursor_x,Cursor_y))
     #print(FrameCount)
+    print(Upgrade_menu)
     
     
 
 def draw():
     pyxel.cls(0)
-
-    pyxel.bltm(0,0,0,0,0,160,120)
+    if Upgrade_menu == 0:
+        pyxel.bltm(0,0,0,0,0,160,120)
+    else:
+        pyxel.bltm(0,0,0,0,128,160,120)
     # pyxel.blt(x, y, img, u, v, w, h, [transparent color])
     
-    if On_cookie == 1 and Cursor_last > 0 :
-        pyxel.blt(Cookie_x, Cookie_y, 0, 32, 16, 32, 32, 0)
-    elif On_cookie == 1 and Cursor_last < 0:
-        pyxel.blt(Cookie_x, Cookie_y, 0, 64, 16, 32, 32, 0)
+
+    if Upgrade_menu == 0:
+        if On_cookie == 1 and Cursor_last > 0 :
+            pyxel.blt(Cookie_x, Cookie_y, 0, 32, 16, 32, 32, 0)
+        elif On_cookie == 1 and Cursor_last < 0:
+            pyxel.blt(Cookie_x, Cookie_y, 0, 64, 16, 32, 32, 0)
+        else:
+            pyxel.blt(Cookie_x, Cookie_y, 0, 0, 16, 32, 32, 0)
+
+        pyxel.blt(0, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+        pyxel.blt(16, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+        pyxel.blt(32, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+        pyxel.blt(48, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
+
+        if exposant == True:
+            pyxel.text(20,22,str(round(Cookie_nb/(10**exposant_nb),2)),7)
+            pyxel.text(35,22,'e',7)
+            pyxel.text(40,22,str(exposant_nb),7)
+        else:
+            pyxel.text(20,22,str(Cookie_nb),7)
+
+        pyxel.text(118,10,"Stats",7)
+
+
+
+
+
+
+    if On_Clicker == 1:
+        pyxel.blt(112, 20, 0, 32, 128, 16, 16, 0)
     else:
-        pyxel.blt(Cookie_x, Cookie_y, 0, 0, 16, 32, 32, 0)
+        pyxel.blt(112, 20, 0, 16, 128, 16, 16, 0)
+    pyxel.text(100,22,str(Clicker),7)
+    if Cookie_nb >= Clicker_price:
+        pyxel.text(100,30,str(Clicker_price),3)
+    else:
+        pyxel.text(100,30,str(Clicker_price),8)
+
+
+
+
+        
+    if On_Grandma == 1:
+        pyxel.blt(136, 20, 0, 32, 128, 16, 16, 0)
+    else:
+        pyxel.blt(136, 20, 0, 16, 128, 16, 16, 0)
+    pyxel.text(124,26,str(Grandma),7)
+
+    if On_Farm == 1:
+        pyxel.blt(112, 38, 0, 32, 128, 16, 16, 0)
+    else:
+        pyxel.blt(112, 38, 0, 16, 128, 16, 16, 0)
+    pyxel.text(100,44,str(Farm),7)
+
+    if On_Mine == 1:
+        pyxel.blt(136, 38, 0, 32, 128, 16, 16, 0)
+    else:
+        pyxel.blt(136, 38, 0, 16, 128, 16, 16, 0)
+    pyxel.text(100,44,str(Mine),7)
+
+    if On_Factory == 1:
+        pyxel.blt(112, 56, 0, 32, 128, 16, 16, 0)
+    else:
+        pyxel.blt(112, 56, 0, 16, 128, 16, 16, 0)
+    pyxel.text(100,62,str(Factory),7)
+
+    if On_Bank == 1:
+        pyxel.blt(136, 56, 0, 32, 128, 16, 16, 0)
+    else:
+        pyxel.blt(136, 56, 0, 16, 128, 16, 16, 0)
+    pyxel.text(100,62,str(Bank),7)
+
+    if On_Temple == 1:
+        pyxel.blt(112, 74, 0, 32, 128, 16, 16, 0)
+    else:
+        pyxel.blt(112, 74, 0, 16, 128, 16, 16, 0)
+    pyxel.text(100,80,str(Temple),7)
+
+    if On_Wizard_tower == 1:
+        pyxel.blt(136, 74, 0, 32, 128, 16, 16, 0)
+    else:
+        pyxel.blt(136, 74, 0, 16, 128, 16, 16, 0)
+    pyxel.text(100,80,str(Wizard_tower),7)
+
+    if On_Shipement == 1:
+        pyxel.blt(112, 92, 0, 32, 128, 16, 16, 0)
+    else:
+        pyxel.blt(112, 92, 0, 16, 128, 16, 16, 0)
+    pyxel.text(100,98,str(Shipement),7)
+
+        
 
     
-    if Cursor_click == 1 or Cursor_last > 0:
-        pyxel.blt(Cursor_x, Cursor_y, 0, 48, 0, 16, 16, 0)
-        
-    else:
-        pyxel.blt(Cursor_x, Cursor_y, 0, 32, 0, 16, 16, 0)
-
-
-    pyxel.blt(0, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
-    pyxel.blt(16, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
-    pyxel.blt(32, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
-    pyxel.blt(48, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
 
     #pyxel.line(16,0,16,120,1)
     #pyxel.line(0,44,160,44,1)
@@ -190,12 +332,16 @@ def draw():
         #pyxel.line(Cursor_x+6,0,Cursor_x+6,120,2)
         #pyxel.line(0,Cursor_y,160,Cursor_y,2)
 
-    if exposant == True:
-        pyxel.text(20,22,str(round(Cookie_nb/(10**exposant_nb),2)),7)
-        pyxel.text(35,22,'e',7)
-        pyxel.text(40,22,str(exposant_nb),7)
+    
+
+
+    if Cursor_click == 1 or Cursor_last > 0:
+        pyxel.blt(Cursor_x, Cursor_y, 0, 32, 144, 16, 16, 7)
+        pyxel.blt(Cursor_x, Cursor_y, 0, 48, 0, 16, 16, 0)   
+        
     else:
-       pyxel.text(20,22,str(Cookie_nb),7)
+        pyxel.blt(Cursor_x, Cursor_y, 0, 32, 144, 16, 16, 7)
+        pyxel.blt(Cursor_x, Cursor_y, 0, 32, 0, 16, 16, 0)
 
     
 
