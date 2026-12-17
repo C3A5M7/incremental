@@ -319,18 +319,19 @@ def draw():
         pyxel.blt(64, milk_Level, 0, milk_state*16, 48, 16, 16, 0)
         pyxel.blt(80, milk_Level, 0, milk_state*16, 48, 10, 16, 0)
 
-
-        if exposant == True:
-            pyxel.text(21,23,str(round(Cookie_nb/(10**exposant_nb),2)),0)
-            pyxel.text(36,23,'e',0)
-            pyxel.text(41,23,str(exposant_nb),0)
-             
-            pyxel.text(20,22,str(round(Cookie_nb/(10**exposant_nb),2)),7)
-            pyxel.text(35,22,'e',7)
-            pyxel.text(40,22,str(exposant_nb),7)
-        else:
-            pyxel.text(21,23,str(Cookie_nb),0)
-            pyxel.text(20,22,str(Cookie_nb),7)
+        if Upgrade_menu == 0:
+            if exposant == True:
+                pyxel.text(21,23,str(round(Cookie_nb/(10**exposant_nb),2)),0)
+                pyxel.text(36,23,'e',0)
+                pyxel.text(41,23,str(exposant_nb),0)
+                    
+                pyxel.text(20,22,str(round(Cookie_nb/(10**exposant_nb),2)),7)
+                pyxel.text(35,22,'e',7)
+                pyxel.text(40,22,str(exposant_nb),7)
+            else:
+                pyxel.text(21,23,str(Cookie_nb),0)
+                pyxel.text(20,22,str(Cookie_nb),7)
+        
 
         pyxel.text(119,11,"Stats",0)
         pyxel.text(118,10,"Stats",7)
@@ -411,6 +412,19 @@ def draw():
 
     if On_Upgrade_bag == 2:
             pyxel.blt(144, 104, 0, 96, 144, 16, 16, 15)
+
+    if Upgrade_menu == 1:
+        if exposant == True:
+            pyxel.text(21,6,str(round(Cookie_nb/(10**exposant_nb),2)),0)
+            pyxel.text(36,6,'e',0)
+            pyxel.text(41,6,str(exposant_nb),0)
+                
+            pyxel.text(20,5,str(round(Cookie_nb/(10**exposant_nb),2)),7)
+            pyxel.text(35,5,'e',7)
+            pyxel.text(40,5,str(exposant_nb),7)
+        else:
+            pyxel.text(21,6,str(Cookie_nb),0)
+            pyxel.text(20,5,str(Cookie_nb),7)
 
         
 
