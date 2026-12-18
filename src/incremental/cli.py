@@ -42,7 +42,7 @@ Farm=0
 Mine=0
 Factory=0
 Bank=0
-Temple=0
+Temple=100
 Wizard_tower=0
 Shipement=0
 
@@ -109,21 +109,27 @@ def Update_Cookies(Tot_Cps):
     global Cookie_nb
     Cookie_nb = Cookie_nb + Tot_Cps/60 #Refresh rate 
 
-def Large_number(X,Y,Number):
+def Large_number(X,Y,Number,Color):
     if Number > 100000:
         exposant_temp = Number
         exposant_nb=0
-        while exposant_temp > 1:
+        while exposant_temp > 10:
             exposant_nb+=1
             exposant_temp=exposant_temp/10
 
         pyxel.text(X+1,Y+1,str(round(int(Number)/(10**exposant_nb),2)),0)
-        pyxel.text(X+16,Y+1,'e',0)
+        pyxel.text(X+17,Y+1,'e',0)
         pyxel.text(X+21,Y+1,str(exposant_nb),0)
             
-        pyxel.text(X,Y,str(round(int(Number)/(10**exposant_nb),2)),7)
-        pyxel.text(X+15,Y,'e',7)
-        pyxel.text(X+20,Y,str(exposant_nb),7)
+        pyxel.text(X,Y,str(round(int(Number)/(10**exposant_nb),2)),Color)
+        pyxel.text(X+16,Y,'e',Color)
+        pyxel.text(X+20,Y,str(exposant_nb),Color)
+    else:
+        pyxel.text(X+1,Y+1,str(round(Number,1)),0)
+        pyxel.text(X,Y,str(round(Number,1)),Color)
+
+
+    
         
     
         
@@ -282,7 +288,7 @@ def update():
         exposant = True
         exposant_temp = Cookie_nb
         exposant_nb=0
-        while exposant_temp > 1:
+        while exposant_temp > 10:
             exposant_nb+=1
             exposant_temp=exposant_temp/10
     else:
@@ -363,11 +369,11 @@ def draw():
         if Upgrade_menu == 0:
             if exposant == True:
                 pyxel.text(21,23,str(round(int(Cookie_nb)/(10**exposant_nb),2)),0)
-                pyxel.text(36,23,'e',0)
+                pyxel.text(37,23,'e',0)
                 pyxel.text(41,23,str(exposant_nb),0)
                     
                 pyxel.text(20,22,str(round(int(Cookie_nb)/(10**exposant_nb),2)),7)
-                pyxel.text(35,22,'e',7)
+                pyxel.text(36,22,'e',7)
                 pyxel.text(40,22,str(exposant_nb),7)
             else:
                 pyxel.text(21,23,str(int(Cookie_nb)),0)
@@ -392,11 +398,9 @@ def draw():
         pyxel.text(40,18,"x",7)
         pyxel.text(45,18,str(Clicker),7)
         if Cookie_nb >= Clicker_price:
-            pyxel.text(41,27,str(Clicker_price),0)
-            pyxel.text(40,26,str(Clicker_price),11)
+            Large_number(40,26,Clicker_price,11)
         else:
-            pyxel.text(41,27,str(Clicker_price),0)
-            pyxel.text(40,26,str(Clicker_price),8)
+            Large_number(40,26,Clicker_price,8)
         
 
 
@@ -413,11 +417,9 @@ def draw():
         pyxel.text(40,42,"x",7)
         pyxel.text(45,42,str(Grandma),7)
         if Cookie_nb >= Grandma_price:
-            pyxel.text(41,51,str(Grandma_price),0)
-            pyxel.text(40,50,str(Grandma_price),11)
+            Large_number(40,50,Grandma_price,11)
         else:
-            pyxel.text(41,51,str(Grandma_price),0)
-            pyxel.text(40,50,str(Grandma_price),8)
+            Large_number(40,50,Grandma_price,8)
         
 
         if On_Farm == 1:
@@ -430,11 +432,9 @@ def draw():
         pyxel.text(40,66,"x",7)
         pyxel.text(45,66,str(Farm),7)
         if Cookie_nb >= Farm_price:
-            pyxel.text(41,75,str(Farm_price),0)
-            pyxel.text(40,74,str(Farm_price),11)
+            Large_number(40,74,Farm_price,11)
         else:
-            pyxel.text(41,75,str(Farm_price),0)
-            pyxel.text(40,74,str(Farm_price),8)
+            Large_number(40,74,Farm_price,8)
 
         if On_Mine == 1:
             pyxel.blt(16, 88, 0, 32, 128, 16, 16, 0)
@@ -446,11 +446,9 @@ def draw():
         pyxel.text(40,90,"x",7)
         pyxel.text(45,90,str(Mine),7)
         if Cookie_nb >= Mine_price:
-            pyxel.text(41,99,str(Mine_price),0)
-            pyxel.text(40,98,str(Mine_price),11)
+            Large_number(40,98,Mine_price,11)
         else:
-            pyxel.text(41,99,str(Mine_price),0)
-            pyxel.text(40,98,str(Mine_price),8)
+            Large_number(40,98,Mine_price,8)
 
 
         if On_Factory == 1:
@@ -463,11 +461,9 @@ def draw():
         pyxel.text(112,18,"x",7)
         pyxel.text(117,18,str(Factory),7)
         if Cookie_nb >= Factory_price:
-            pyxel.text(113,27,str(Factory_price),0)
-            pyxel.text(112,26,str(Factory_price),11)
+            Large_number(112,26,Factory_price,11)
         else:
-            pyxel.text(113,27,str(Factory_price),0)
-            pyxel.text(112,26,str(Factory_price),8)
+            Large_number(112,26,Factory_price,8)
 
 
         if On_Bank == 1:
@@ -480,11 +476,9 @@ def draw():
         pyxel.text(112,42,"x",7)
         pyxel.text(117,42,str(Bank),7)
         if Cookie_nb >= Bank_price:
-            pyxel.text(113,51,str(Bank_price),0)
-            pyxel.text(112,50,str(Bank_price),11)
+            Large_number(112,50,Bank_price,11)
         else:
-            pyxel.text(113,51,str(Bank_price),0)
-            pyxel.text(112,50,str(Bank_price),8)
+            Large_number(112,50,Bank_price,8)
 
         if On_Temple == 1:
             pyxel.blt(88, 64, 0, 32, 128, 16, 16, 0)
@@ -496,11 +490,9 @@ def draw():
         pyxel.text(112,67,"x",7)
         pyxel.text(117,66,str(Temple),7)
         if Cookie_nb >= Temple_price:
-            pyxel.text(113,75,str(Temple_price),0)
-            pyxel.text(112,74,str(Temple_price),11)
+            Large_number(112,74,Temple_price,11)
         else:
-            pyxel.text(113,75,str(Temple_price),0)
-            pyxel.text(112,74,str(Temple_price),8)
+            Large_number(112,74,Temple_price,8)
 
         if On_Wizard_tower == 1:
             pyxel.blt(88, 88, 0, 32, 128, 16, 16, 0)
@@ -512,11 +504,9 @@ def draw():
         pyxel.text(112,90,"x",7)
         pyxel.text(117,90,str(Wizard_tower),7)
         if Cookie_nb >= Wizard_tower_price:
-            pyxel.text(113,99,str(Wizard_tower_price),0)
-            pyxel.text(112,98,str(Wizard_tower_price),11)
+            Large_number(112,98,Wizard_tower_price,11)
         else:
-            pyxel.text(113,99,str(Wizard_tower_price),0)
-            pyxel.text(112,98,str(Wizard_tower_price),8)
+            Large_number(112,98,Wizard_tower_price,8)
 
         #if On_Shipement == 1:
             #pyxel.blt(112, 92, 0, 32, 128, 16, 16, 0)
@@ -536,19 +526,20 @@ def draw():
     if Upgrade_menu == 1:
         if exposant == True:
             pyxel.text(21,6,str(round(int(Cookie_nb)/(10**exposant_nb),2)),0)
-            pyxel.text(36,6,'e',0)
+            pyxel.text(37,6,'e',0)
             pyxel.text(41,6,str(exposant_nb),0)
                 
             pyxel.text(20,5,str(round(int(Cookie_nb)/(10**exposant_nb),2)),7)
-            pyxel.text(35,5,'e',7)
+            pyxel.text(36,5,'e',7)
             pyxel.text(40,5,str(exposant_nb),7)
         else:
             pyxel.text(21,6,str(int(Cookie_nb)),0)
             pyxel.text(20,5,str(int(Cookie_nb)),7)
 
     if  Upgrade_menu == 0 and Setting_menu == 0: #Stats Texts
-        pyxel.text(100,30,"CPS :",7)
-        pyxel.text(125,35,str(round(Total_CPS,1)),7)
+        pyxel.text(101,31,"CPS :",0) 
+        pyxel.text(100,30,"CPS :",7) 
+        Large_number(125,30,Total_CPS,7)
 
     
 
