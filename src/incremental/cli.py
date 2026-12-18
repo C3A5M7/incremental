@@ -21,6 +21,7 @@ Cursor_click=0
 Cursor_last=0 #the number of frame the cursor stay in the clicked position (only graphic)
 Cookie_nb=0
 CookiePerSecond=0
+Cookie_per_clic=1
 
 On_cookie=0
 
@@ -107,6 +108,26 @@ def buyable(building,building_price):
 def Update_Cookies(Tot_Cps):
     global Cookie_nb
     Cookie_nb = Cookie_nb + Tot_Cps/60 #Refresh rate 
+
+def Large_number(X,Y,Number):
+    if Number > 100000:
+        exposant_temp = Number
+        exposant_nb=0
+        while exposant_temp > 1:
+            exposant_nb+=1
+            exposant_temp=exposant_temp/10
+
+        pyxel.text(X+1,Y+1,str(round(int(Number)/(10**exposant_nb),2)),0)
+        pyxel.text(X+16,Y+1,'e',0)
+        pyxel.text(X+21,Y+1,str(exposant_nb),0)
+            
+        pyxel.text(X,Y,str(round(int(Number)/(10**exposant_nb),2)),7)
+        pyxel.text(X+15,Y,'e',7)
+        pyxel.text(X+20,Y,str(exposant_nb),7)
+        
+    
+        
+
     
 
 
@@ -115,6 +136,7 @@ def update():
     global Clicker, Grandma, Farm, Mine, Factory, Bank, Temple, Wizard_tower, Shipement, Clicker_price, Grandma_price, Farm_price, Mine_price, Factory_price, Bank_price, Temple_price, Wizard_tower_price, Shipement_price
     global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
     global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu, Total_CPS
+    global Cookie_per_clic
     FrameCount += 1
 
     if FrameCount > 60:
@@ -141,7 +163,7 @@ def update():
             Cursor_y += 2
             if Cursor_y > 104:
                 Cursor_y =104
-    if pyxel.btnp(pyxel.KEY_E) or On_Upgrade_bag == 1 and Cursor_click == 1  or On_Upgrade_bag == 2 and Cursor_click == 1:
+    if pyxel.btnp(pyxel.KEY_E) or On_Upgrade_bag == 1 and Cursor_click == 1 and Setting_menu == 0  or On_Upgrade_bag == 2 and Cursor_click == 1 and Setting_menu == 0:
         if Upgrade_menu == 0:
             Upgrade_menu = 1
             On_Upgrade_bag = 0
@@ -237,8 +259,14 @@ def update():
     else:
         On_cookie = 0
 
-    if On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0:
-        Cookie_nb += 1
+    if On_settings == 1 and Cursor_click == 1 and Upgrade_menu == 0:
+        if Setting_menu == 0:
+            Setting_menu = 1
+        else : 
+            Setting_menu = 0
+
+    if On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0 and Setting_menu == 0:
+        Cookie_nb += Cookie_per_clic
 
     if FrameCount % 15 == 1:
         milk_state += 1
@@ -298,20 +326,23 @@ def update():
     #print(milk_Level)
     print((Cursor_x,Cursor_y))
     #print(FrameCount)
-    print(Total_CPS)
+    print(Setting_menu)
     
     
 
 def draw():
     pyxel.cls(0)
-    if Upgrade_menu == 0:
-        pyxel.bltm(0,0,0,0,0,160,120)
-    else:
+    if Setting_menu == 1:
+        pyxel.bltm(0,0,0,0,256,160,120)
+    elif Upgrade_menu == 1:
         pyxel.bltm(0,0,0,0,128,160,120)
+    else:
+        pyxel.bltm(0,0,0,0,0,160,120)
+
     # pyxel.blt(x, y, img, u, v, w, h, [transparent color])
     
 
-    if Upgrade_menu == 0:
+    if Upgrade_menu == 0 and Setting_menu == 0:
         if On_cookie == 1 and Cursor_last > 0 :
             pyxel.blt(Cookie_x+2, Cookie_y+2, 0, 96, 16, 32, 32, 7)
             pyxel.blt(Cookie_x, Cookie_y, 0, 32, 16, 32, 32, 0)
@@ -496,10 +527,10 @@ def draw():
     if On_settings == 1:
         pyxel.blt(0, 0, 0, 64, 128, 16, 16, 15)
 
-    if On_Upgrade_bag == 1:
+    if On_Upgrade_bag == 1 and Setting_menu == 0:
         pyxel.blt(144, 104, 0, 96, 128, 16, 16, 15)
 
-    if On_Upgrade_bag == 2:
+    if On_Upgrade_bag == 2 and Setting_menu == 0:
             pyxel.blt(144, 104, 0, 96, 144, 16, 16, 15)
 
     if Upgrade_menu == 1:
@@ -515,7 +546,9 @@ def draw():
             pyxel.text(21,6,str(int(Cookie_nb)),0)
             pyxel.text(20,5,str(int(Cookie_nb)),7)
 
-        
+    if  Upgrade_menu == 0 and Setting_menu == 0: #Stats Texts
+        pyxel.text(100,30,"CPS :",7)
+        pyxel.text(125,35,str(round(Total_CPS,1)),7)
 
     
 
