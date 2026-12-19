@@ -1,4 +1,5 @@
 import pyxel
+from random import *
 
 pyxel.init(160, 120, "Incremental", 60) # setup window
 
@@ -34,6 +35,22 @@ exposant_temp=0
 On_settings=0
 On_Upgrade_bag=0
 
+All_time_cookies = 0
+
+Active_golden_cookie = 0
+Golden_cookie_timer = 5*60 #5min timer
+Golden_cookie_last=0 #Time of the cookie on screen
+Golden_cookie_X=0
+Golden_cookie_Y=0
+
+On_Golden_Cookie=0
+
+Golden_cookie_effect_time=0 #77 sec
+
+Golden_cookie_type = 0 # 1 = X7 2 = X777 for click 3 = Total Cps * 900 secs
+
+
+
 
 #Building
 Clicker=0
@@ -42,7 +59,7 @@ Farm=0
 Mine=0
 Factory=0
 Bank=0
-Temple=100
+Temple=0
 Wizard_tower=0
 Shipement=0
 
@@ -106,8 +123,9 @@ def buyable(building,building_price):
     else:
         return building, building_price
 def Update_Cookies(Tot_Cps):
-    global Cookie_nb
+    global Cookie_nb, All_time_cookies
     Cookie_nb = Cookie_nb + Tot_Cps/60 #Refresh rate 
+    All_time_cookies = All_time_cookies +Tot_Cps/60
 
 def Large_number(X,Y,Number,Color):
     if Number > 100000:
@@ -142,12 +160,24 @@ def update():
     global Clicker, Grandma, Farm, Mine, Factory, Bank, Temple, Wizard_tower, Shipement, Clicker_price, Grandma_price, Farm_price, Mine_price, Factory_price, Bank_price, Temple_price, Wizard_tower_price, Shipement_price
     global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
     global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu, Total_CPS
-    global Cookie_per_clic
+    global Cookie_per_clic, All_time_cookies, Active_golden_cookie, Golden_cookie_timer, Golden_cookie_last, Golden_cookie_X, Golden_cookie_Y, On_Golden_Cookie
+    global Golden_cookie_effect_time, Golden_cookie_type
     FrameCount += 1
 
     if FrameCount > 60:
         FrameCount = 1
 
+    Golden_cookie_timer-=1
+    Golden_cookie_last-=1
+    Golden_cookie_effect_time-=1
+
+    if Golden_cookie_timer < 0 :
+        Golden_cookie_X = randint(30,130)
+        Golden_cookie_Y = randint(30,90)
+        Active_golden_cookie = 1
+        Golden_cookie_timer = 500*60
+        Golden_cookie_last = 600
+    
 
     if Mouse_mode == 1:
         Cursor_x = pyxel.mouse_x - 6
@@ -169,7 +199,7 @@ def update():
             Cursor_y += 2
             if Cursor_y > 104:
                 Cursor_y =104
-    if pyxel.btnp(pyxel.KEY_E) or On_Upgrade_bag == 1 and Cursor_click == 1 and Setting_menu == 0  or On_Upgrade_bag == 2 and Cursor_click == 1 and Setting_menu == 0:
+    if On_Upgrade_bag == 1 and Cursor_click == 1 and Setting_menu == 0  or On_Upgrade_bag == 2 and Cursor_click == 1 and Setting_menu == 0:
         if Upgrade_menu == 0:
             Upgrade_menu = 1
             On_Upgrade_bag = 0
@@ -245,11 +275,19 @@ def update():
         else:
             On_Shipement = 0
 
+    if Upgrade_menu == 0 and Setting_menu == 0 :
+        if Cursor_x+6 > Golden_cookie_X and Cursor_x+6 < Golden_cookie_X+16 and Cursor_y > Golden_cookie_Y and Cursor_y < Golden_cookie_Y+16 and Golden_cookie_last > 0:
+            On_Golden_Cookie = 1
+        else:
+            On_Golden_Cookie = 0 
+
+        
+
 
     
 
 
-    if pyxel.btnp(pyxel.KEY_C) or pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT) :
+    if pyxel.btnp(pyxel.KEY_C) and Mouse_mode == 0 or pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT) and Mouse_mode == 1 :
         Cursor_click = 1
         Cursor_last = 6
     else:
@@ -271,8 +309,12 @@ def update():
         else : 
             Setting_menu = 0
 
-    if On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0 and Setting_menu == 0:
+    if On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0 and Setting_menu == 0 and  Golden_cookie_type==2 :
+        Cookie_nb += Cookie_per_clic*777
+        All_time_cookies += Cookie_per_clic*777
+    elif On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0 and Setting_menu == 0:
         Cookie_nb += Cookie_per_clic
+        All_time_cookies += Cookie_per_clic
 
     if FrameCount % 15 == 1:
         milk_state += 1
@@ -293,6 +335,22 @@ def update():
             exposant_temp=exposant_temp/10
     else:
         exposant = False
+
+    
+
+    if On_Golden_Cookie == 1 and Upgrade_menu == 0 and Setting_menu == 0 and Golden_cookie_effect_time < 0 and Cursor_click == 1:
+        Golden_cookie_type = randint(1,3)
+        if Golden_cookie_type == 1:   
+            Golden_cookie_effect_time = 4620
+        elif Golden_cookie_type == 2:
+            Golden_cookie_effect_time = 780
+        else:
+            Golden_cookie_effect_time = 0
+        Active_golden_cookie = 0
+        Golden_cookie_last = 0
+        
+
+
 
     if Upgrade_menu == 1:
         if On_Clicker == 1 and Cursor_click == 1:
@@ -319,8 +377,15 @@ def update():
         if On_Wizard_tower == 1 and Cursor_click == 1:
             Wizard_tower , Wizard_tower_price= buyable(Wizard_tower,Wizard_tower_price)
 
-    Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
+    if Golden_cookie_effect_time > 0 and Golden_cookie_type==1 :
+        Total_CPS = Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
+        Total_CPS = Total_CPS * 7
+    else:
+        Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
     Update_Cookies(Total_CPS)
+
+
+    
 
 
     
@@ -331,8 +396,9 @@ def update():
     #print(Cookie_nb)
     #print(milk_Level)
     print((Cursor_x,Cursor_y))
-    #print(FrameCount)
-    print(Setting_menu)
+    print((Golden_cookie_X,Golden_cookie_Y))
+    print(Golden_cookie_last)
+    print(Golden_cookie_type)
     
     
 
@@ -541,6 +607,19 @@ def draw():
         pyxel.text(100,30,"CPS :",7) 
         Large_number(125,30,Total_CPS,7)
 
+        pyxel.text(101,51,"Total Cookies :",0) 
+        pyxel.text(100,50,"Total Cookies :",7) 
+        Large_number(100,58,int(All_time_cookies),7)
+
+    if Golden_cookie_last > 0:
+        if Upgrade_menu == 0 and Setting_menu == 0 :
+            if On_Golden_Cookie == 1 :
+                pyxel.blt(Golden_cookie_X+1, Golden_cookie_Y+1, 0, 64, 160, 16, 16, 7)
+                pyxel.blt(Golden_cookie_X, Golden_cookie_Y, 0, 48, 160, 16, 16, 0)
+            else:
+                pyxel.blt(Golden_cookie_X+1, Golden_cookie_Y+1, 0, 64, 160, 16, 16, 7)
+                pyxel.blt(Golden_cookie_X, Golden_cookie_Y, 0, 32, 160, 16, 16, 0)
+
     
 
     #pyxel.line(16,0,16,120,1)
@@ -554,8 +633,21 @@ def draw():
     #else:
         #pyxel.line(Cursor_x+6,0,Cursor_x+6,120,2)
         #pyxel.line(0,Cursor_y,160,Cursor_y,2)
-
     
+    if Golden_cookie_effect_time > 0:
+        if Upgrade_menu == 0 and Setting_menu == 0:
+            if Golden_cookie_type == 1:
+                pyxel.rect(16,0,74,7,1)
+                pyxel.rect(17,1,Golden_cookie_effect_time/64,5,10)
+                pyxel.rect(17,1,Golden_cookie_effect_time/64,1,7)
+                pyxel.rect(17,5,Golden_cookie_effect_time/64,1,9)
+                pyxel.rectb(16,0,74,7,2)
+            elif Golden_cookie_type == 2:
+                pyxel.rect(16,0,74,7,1)
+                pyxel.rect(17,1,Golden_cookie_effect_time/6,5,10)
+                pyxel.rect(17,1,Golden_cookie_effect_time/6,1,7)
+                pyxel.rect(17,5,Golden_cookie_effect_time/6,1,9)
+                pyxel.rectb(16,0,74,7,2)
 
 
     if Cursor_click == 1 or Cursor_last > 0:
