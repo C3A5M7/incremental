@@ -1,5 +1,6 @@
 import pyxel
 from random import *
+from time import *
 
 pyxel.init(160, 120, "Incremental", 60) # setup window
 
@@ -34,6 +35,12 @@ exposant_temp=0
 
 On_settings=0
 On_Upgrade_bag=0
+
+Start_time = time()
+Playtime = 0
+Seconds=0
+Minutes=0
+Hours=0
 
 All_time_cookies = 0
 
@@ -166,7 +173,7 @@ def update():
     global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
     global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu, Total_CPS
     global Cookie_per_clic, All_time_cookies, Active_golden_cookie, Golden_cookie_timer, Golden_cookie_last, Golden_cookie_X, Golden_cookie_Y, On_Golden_Cookie
-    global Golden_cookie_effect_time, Golden_cookie_type, Music, Sound_effect, Dev_mode, On_setting_1, On_setting_2, On_setting_3
+    global Golden_cookie_effect_time, Golden_cookie_type, Music, Sound_effect, Dev_mode, On_setting_1, On_setting_2, On_setting_3, Start_time, Seconds, Minutes, Hours, Playtime
     FrameCount += 1
 
     if FrameCount > 60:
@@ -182,7 +189,12 @@ def update():
         Active_golden_cookie = 1
         Golden_cookie_timer = 500*60
         Golden_cookie_last = 600
-    
+
+    Playtime = time() - Start_time
+    Seconds = int((Playtime//1)%60)
+    Minutes = int((Playtime//60)%60)
+    Hours = int(Playtime//3600)
+
 
     if Mouse_mode == 1:
         Cursor_x = pyxel.mouse_x - 6
@@ -430,7 +442,7 @@ def update():
     print((Cursor_x+6,Cursor_y))
     print((Golden_cookie_X,Golden_cookie_Y))
     print(Golden_cookie_last)
-    print(On_setting_1)
+    print((Hours,Minutes,Seconds))
     
     
 
@@ -642,6 +654,20 @@ def draw():
         pyxel.text(101,51,"Total Cookies :",0) 
         pyxel.text(100,50,"Total Cookies :",7) 
         Large_number(100,58,int(All_time_cookies),7)
+
+        pyxel.text(101,71,"PlayTime : ",0) 
+        pyxel.text(100,70,"PlayTime :",7) 
+        pyxel.text(101,79,str(int(Hours)),0)
+        pyxel.text(116,79,str(int(Minutes)),0)
+        pyxel.text(131,79,str(int(Seconds)),0)
+        pyxel.text(100,78,str(int(Hours)),7)
+        pyxel.text(115,78,str(int(Minutes)),7)
+        pyxel.text(130,78,str(int(Seconds)),7)
+        if FrameCount > 30:
+            pyxel.text(108,79,":",0)
+            pyxel.text(124,79,":",0)
+            pyxel.text(107,78,":",7)
+            pyxel.text(123,78,":",7)
 
     if Golden_cookie_last > 0:
         if Upgrade_menu == 0 and Setting_menu == 0 :
