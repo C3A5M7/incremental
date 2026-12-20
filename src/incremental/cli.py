@@ -44,6 +44,8 @@ Hours=0
 
 All_time_cookies = 0
 
+On_Upgrade_arrow=0
+
 Active_golden_cookie = 0
 Golden_cookie_timer = 5*60 #5min timer
 Golden_cookie_last=0 #Time of the cookie on screen
@@ -130,9 +132,11 @@ Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + 
 def buyable(building,building_price):
     global Cookie_nb
     if building_price <= Cookie_nb :
+        pyxel.play(0,42)
         Cookie_nb = Cookie_nb - building_price
         return building+1, int(building_price*1.15)
     else:
+        pyxel.play(0,44)
         return building, building_price
 def Update_Cookies(Tot_Cps):
     global Cookie_nb, All_time_cookies
@@ -173,7 +177,7 @@ def update():
     global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
     global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu, Total_CPS
     global Cookie_per_clic, All_time_cookies, Active_golden_cookie, Golden_cookie_timer, Golden_cookie_last, Golden_cookie_X, Golden_cookie_Y, On_Golden_Cookie
-    global Golden_cookie_effect_time, Golden_cookie_type, Music, Sound_effect, Dev_mode, On_setting_1, On_setting_2, On_setting_3, Start_time, Seconds, Minutes, Hours, Playtime
+    global Golden_cookie_effect_time, Golden_cookie_type, Music, Sound_effect, Dev_mode, On_setting_1, On_setting_2, On_setting_3, Start_time, Seconds, Minutes, Hours, Playtime, On_Upgrade_arrow
     FrameCount += 1
 
     if FrameCount > 60:
@@ -240,6 +244,27 @@ def update():
         else:
             On_Upgrade_bag = 0
 
+    if Upgrade_menu == 0:
+        if Cursor_x+6 > 127 and Cursor_x+6 < 144 and Cursor_y > 100 and Cursor_y < 120:
+            On_Upgrade_arrow = 1
+        else:
+            On_Upgrade_arrow = 0
+
+    if Upgrade_menu == 2:
+        if Cursor_x+6 > 127 and Cursor_x+6 < 144 and Cursor_y > 100 and Cursor_y < 120:
+            On_Upgrade_arrow = 1
+        else:
+            On_Upgrade_arrow = 0
+
+    if On_Upgrade_arrow == 1 and Upgrade_menu == 0 and Setting_menu == 0 and Cursor_click == 1:
+        Upgrade_menu = 2
+
+
+    elif On_Upgrade_arrow == 1 and Upgrade_menu == 2 and Setting_menu == 0 and Cursor_click == 1:
+        Upgrade_menu = 0
+
+    
+
     if Upgrade_menu == 1:
             if Cursor_x+6 > 143 and Cursor_x+6 < 160 and Cursor_y > 100 and Cursor_y < 120:
                 On_Upgrade_bag = 2
@@ -301,12 +326,14 @@ def update():
         
 
 
-    
+
 
 
     if pyxel.btnp(pyxel.KEY_C) and Mouse_mode == 0 or pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT) and Mouse_mode == 1 :
         Cursor_click = 1
         Cursor_last = 6
+        if Sound_effect == 1:
+            pyxel.play(0,40)
     else:
         Cursor_click = 0
 
@@ -353,9 +380,9 @@ def update():
     else:
         exposant = False
 
-    
 
     if On_Golden_Cookie == 1 and Upgrade_menu == 0 and Setting_menu == 0 and Golden_cookie_effect_time < 0 and Cursor_click == 1:
+        pyxel.play(0,41)
         Golden_cookie_type = randint(1,3)
         if Golden_cookie_type == 1:   
             Golden_cookie_effect_time = 4620
@@ -441,8 +468,8 @@ def update():
     #print(milk_Level)
     print((Cursor_x+6,Cursor_y))
     print((Golden_cookie_X,Golden_cookie_Y))
-    print(Golden_cookie_last)
-    print((Hours,Minutes,Seconds))
+    print(Upgrade_menu)
+    print(On_Upgrade_arrow)
     
     
 
@@ -452,8 +479,13 @@ def draw():
         pyxel.bltm(0,0,0,0,256,160,120)
     elif Upgrade_menu == 1:
         pyxel.bltm(0,0,0,0,128,160,120)
+    elif Upgrade_menu == 2:
+        pyxel.bltm(0,0,0,0,384,160,120)
     else:
-        pyxel.bltm(0,0,0,0,0,160,120)
+        if Golden_cookie_effect_time > 0:
+            pyxel.bltm(0,0,0,192,0,160,120)
+        else:
+            pyxel.bltm(0,0,0,0,0,160,120)
 
     # pyxel.blt(x, y, img, u, v, w, h, [transparent color])
     
@@ -625,7 +657,7 @@ def draw():
         #pyxel.text(100,98,str(Shipement),7)
 
     if On_settings == 1:
-        pyxel.blt(0, 0, 0, 64, 128, 16, 16, 15)
+        pyxel.blt(0, 0, 0, 64, 128, 16, 16, 5)
 
     if On_Upgrade_bag == 1 and Setting_menu == 0:
         pyxel.blt(144, 104, 0, 96, 128, 16, 16, 15)
@@ -633,7 +665,7 @@ def draw():
     if On_Upgrade_bag == 2 and Setting_menu == 0:
             pyxel.blt(144, 104, 0, 96, 144, 16, 16, 15)
 
-    if Upgrade_menu == 1:
+    if Upgrade_menu == 1 or Upgrade_menu == 2:
         if exposant == True:
             pyxel.text(21,6,str(round(int(Cookie_nb)/(10**exposant_nb),2)),0)
             pyxel.text(37,6,'e',0)
@@ -739,6 +771,12 @@ def draw():
                 pyxel.blt(104, 72, 0, 16, 176, 16, 16, 12)
             else:
                 pyxel.blt(104, 72, 0, 16, 160, 16, 16, 12)
+
+    if Setting_menu == 0 and Upgrade_menu == 0 and On_Upgrade_arrow == 1:
+        pyxel.blt(128, 104, 0, 112, 144, 16, 16, 12)
+
+    if Setting_menu == 0 and Upgrade_menu == 2 and On_Upgrade_arrow == 1:
+            pyxel.blt(128, 104, 0, 128, 144, 16, 16, 12)
 
 
                 
