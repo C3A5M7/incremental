@@ -1,9 +1,10 @@
 - [ ] Add Bonus
 - [ ] Add Upgrade
 - [X] Add Building
-- [ ] Add Golden Cookies
+- [X] Add Golden Cookies
 - [X] Make an Upgrade Menu
-- [ ] Make A Setting Menu
+- [X] Make A Setting Menu
 - [X] Add milk border when arise
 - [X] Fix text in the Upgrade Menu
-- [ ] Make Building give cookies
+- [X] Make Building give cookies
+- [ ] Make different level of upgrade x2 to x10

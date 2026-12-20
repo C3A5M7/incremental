@@ -103,7 +103,7 @@ Shipement_CPS=260000
 
 
 
-#Upgrade for Building(Multiplier)
+#Upgrade for Building(Multiplier). All Upgrade make x2 
 Clicker_mult=1
 Grandma_mult=1
 Farm_mult=1
@@ -114,6 +114,17 @@ Temple_mult=1
 Wizard_tower_mult=1
 Shipement_mult=1
 
+#Price of the Upgrade for buildings
+Clicker_price_UP=15
+Grandma_price_UP=100
+Farm_price_UP=1100
+Mine_price_UP=12000
+Factory_price_UP=130000
+Bank_price_UP=1400000
+Temple_price_UP=20000000
+Wizard_tower_price_UP=330000000
+Shipement_price_UP=5100000000
+
 On_Clicker=0
 On_Grandma=0
 On_Farm=0
@@ -123,6 +134,16 @@ On_Bank=0
 On_Temple=0
 On_Wizard_tower=0
 On_Shipement=0
+
+On_Clicker_UP=0
+On_Grandma_UP=0
+On_Farm_UP=0
+On_Mine_UP=0
+On_Factory_UP=0
+On_Bank_UP=0
+On_Temple_UP=0
+On_Wizard_tower_UP=0
+On_Shipement_UP=0
 
 Upgrade_menu=0
 Setting_menu=0
@@ -138,6 +159,17 @@ def buyable(building,building_price):
     else:
         pyxel.play(0,44)
         return building, building_price
+
+def buyable_UP(building_UP,building_UP_price):
+    global Cookie_nb
+    if building_UP_price <= Cookie_nb :
+        pyxel.play(0,42)
+        Cookie_nb = Cookie_nb - building_UP_price
+        return building_UP*2, int(building_UP_price*10)
+    else:
+        pyxel.play(0,44)
+        return building_UP, building_UP_price
+        
 def Update_Cookies(Tot_Cps):
     global Cookie_nb, All_time_cookies
     Cookie_nb = Cookie_nb + Tot_Cps/60 #Refresh rate 
@@ -178,6 +210,9 @@ def update():
     global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu, Total_CPS
     global Cookie_per_clic, All_time_cookies, Active_golden_cookie, Golden_cookie_timer, Golden_cookie_last, Golden_cookie_X, Golden_cookie_Y, On_Golden_Cookie
     global Golden_cookie_effect_time, Golden_cookie_type, Music, Sound_effect, Dev_mode, On_setting_1, On_setting_2, On_setting_3, Start_time, Seconds, Minutes, Hours, Playtime, On_Upgrade_arrow
+    global Clicker_mult_UP, Grandma_mult_UP, Farm_mult_UP, Mine_mult_UP, Factory_mult_UP, Bank_mult_UP, Temple_mult_UP, Wizard_tower_mult_UP, Shipement_mult_UP
+    global On_Clicker_UP, On_Grandma_UP, On_Farm_UP, On_Mine_UP, On_Factory_UP, On_Bank_UP, On_Temple_UP, On_Wizard_tower_UP, On_Shipement_UP
+    global Clicker_price_UP, Grandma_price_UP, Farm_price_UP, Mine_price_UP, Factory_price_UP, Bank_price_UP, Temple_price_UP, Wizard_tower_price_UP, Shipement_price_UP
     FrameCount += 1
 
     if FrameCount > 60:
@@ -317,6 +352,52 @@ def update():
         else:
             On_Shipement = 0
 
+    if Upgrade_menu == 2:
+        if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 16 and Cursor_y < 32:
+            On_Clicker_UP = 1
+        else:
+            On_Clicker_UP = 0
+
+        if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 40 and Cursor_y < 56:
+            On_Grandma_UP = 1
+        else:
+            On_Grandma_UP = 0
+
+        if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 64 and Cursor_y < 80:
+            On_Farm_UP = 1
+        else:
+            On_Farm_UP = 0
+
+        if Cursor_x+6 > 16 and Cursor_x+6 < 32 and Cursor_y > 88 and Cursor_y < 104:
+            On_Mine_UP = 1
+        else:
+            On_Mine_UP = 0
+
+        if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 16 and Cursor_y < 32:
+            On_Factory_UP = 1
+        else:
+            On_Factory_UP = 0
+
+        if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 40 and Cursor_y < 56:
+            On_Bank_UP = 1
+        else:
+            On_Bank_UP = 0
+
+        if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 64 and Cursor_y < 80:
+            On_Temple_UP = 1
+        else:
+            On_Temple_UP = 0
+
+        if Cursor_x+6 > 88 and Cursor_x+6 < 104 and Cursor_y > 88 and Cursor_y < 104:
+            On_Wizard_tower_UP = 1
+        else:
+            On_Wizard_tower_UP = 0
+
+        if Cursor_x+6 > 112 and Cursor_x+6 < 104 and Cursor_y > 92 and Cursor_y < 108:
+            On_Shipement_UP = 1
+        else:
+            On_Shipement_UP = 0
+
     if Upgrade_menu == 0 and Setting_menu == 0 :
         if Cursor_x+6 > Golden_cookie_X and Cursor_x+6 < Golden_cookie_X+16 and Cursor_y > Golden_cookie_Y and Cursor_y < Golden_cookie_Y+16 and Golden_cookie_last > 0:
             On_Golden_Cookie = 1
@@ -420,6 +501,31 @@ def update():
 
         if On_Wizard_tower == 1 and Cursor_click == 1:
             Wizard_tower , Wizard_tower_price= buyable(Wizard_tower,Wizard_tower_price)
+
+    if Upgrade_menu == 2:
+        if On_Clicker_UP == 1 and Cursor_click == 1:
+            Clicker_mult ,Clicker_price_UP = buyable_UP(Clicker_mult,Clicker_price_UP)
+
+        if On_Grandma_UP == 1 and Cursor_click == 1:
+            Grandma_mult , Grandma_price_UP = buyable_UP(Grandma_mult,Grandma_price_UP)
+
+        if On_Farm_UP == 1 and Cursor_click == 1:
+            Farm_mult , Farm_price_UP = buyable_UP(Farm_mult,Farm_price_UP)
+
+        if On_Mine_UP == 1 and Cursor_click == 1:
+            Mine_mult , Mine_price_UP = buyable_UP(Mine_mult,Mine_price_UP)
+
+        if On_Factory_UP == 1 and Cursor_click == 1:
+            Factory_mult , Factory_price_UP = buyable_UP(Factory_mult,Factory_price_UP)
+
+        if On_Bank_UP == 1 and Cursor_click == 1:
+            Bank_mult , Bank_price_UP= buyable_UP(Bank_mult,Bank_price_UP)
+
+        if On_Temple_UP == 1 and Cursor_click == 1:
+            Temple_mult , Temple_price_UP = buyable_UP(Temple_mult,Temple_price_UP)
+
+        if On_Wizard_tower_UP == 1 and Cursor_click == 1:
+            Wizard_tower_mult , Wizard_tower_price= buyable_UP(Wizard_tower_mult,Wizard_tower_price_UP)
 
 
     if Upgrade_menu == 0 and Setting_menu == 1:
@@ -649,6 +755,131 @@ def draw():
             Large_number(112,98,Wizard_tower_price,11)
         else:
             Large_number(112,98,Wizard_tower_price,8)
+
+
+    if Upgrade_menu == 2:
+        if On_Clicker_UP == 1:
+            pyxel.blt(16, 16, 0, 32, 128, 16, 16, 0)
+        else:
+            pyxel.blt(16, 16, 0, 16, 128, 16, 16, 0)
+
+        pyxel.text(41,19,"x",0)
+        pyxel.text(46,19,str(Clicker),0)
+        pyxel.text(40,18,"x",7)
+        pyxel.text(45,18,str(Clicker),7)
+        if Cookie_nb >= Clicker_price_UP:
+            Large_number(40,26,Clicker_price_UP,11)
+        else:
+            Large_number(40,26,Clicker_price_UP,8)
+        
+
+
+
+
+        
+        if On_Grandma_UP == 1:
+            pyxel.blt(16, 40, 0, 32, 128, 16, 16, 0)
+        else:
+            pyxel.blt(16, 40, 0, 16, 128, 16, 16, 0)
+
+        pyxel.text(41,43,"x",0)
+        pyxel.text(46,43,str(Grandma),0)
+        pyxel.text(40,42,"x",7)
+        pyxel.text(45,42,str(Grandma),7)
+        if Cookie_nb >= Grandma_price_UP:
+            Large_number(40,50,Grandma_price_UP,11)
+        else:
+            Large_number(40,50,Grandma_price_UP,8)
+        
+
+        if On_Farm_UP == 1:
+            pyxel.blt(16, 64, 0, 32, 128, 16, 16, 0)
+        else:
+            pyxel.blt(16, 64, 0, 16, 128, 16, 16, 0)
+
+        pyxel.text(41,67,"x",0)
+        pyxel.text(46,67,str(Farm),0)
+        pyxel.text(40,66,"x",7)
+        pyxel.text(45,66,str(Farm),7)
+        if Cookie_nb >= Farm_price_UP:
+            Large_number(40,74,Farm_price_UP,11)
+        else:
+            Large_number(40,74,Farm_price_UP,8)
+
+        if On_Mine_UP == 1:
+            pyxel.blt(16, 88, 0, 32, 128, 16, 16, 0)
+        else:
+            pyxel.blt(16, 88, 0, 16, 128, 16, 16, 0)
+
+        pyxel.text(41,91,"x",0)
+        pyxel.text(46,91,str(Mine),0)
+        pyxel.text(40,90,"x",7)
+        pyxel.text(45,90,str(Mine),7)
+        if Cookie_nb >= Mine_price_UP:
+            Large_number(40,98,Mine_price_UP,11)
+        else:
+            Large_number(40,98,Mine_price_UP,8)
+
+
+        if On_Factory_UP == 1:
+            pyxel.blt(88, 16, 0, 32, 128, 16, 16, 0)
+        else:
+            pyxel.blt(88, 16, 0, 16, 128, 16, 16, 0)
+
+        pyxel.text(113,19,"x",0)
+        pyxel.text(118,19,str(Factory),0)
+        pyxel.text(112,18,"x",7)
+        pyxel.text(117,18,str(Factory),7)
+        if Cookie_nb >= Factory_price_UP:
+            Large_number(112,26,Factory_price_UP,11)
+        else:
+            Large_number(112,26,Factory_price_UP,8)
+
+
+        if On_Bank_UP == 1:
+            pyxel.blt(88, 40, 0, 32, 128, 16, 16, 0)
+        else:
+            pyxel.blt(88, 40, 0, 16, 128, 16, 16, 0)
+
+        pyxel.text(113,43,"x",0)
+        pyxel.text(118,43,str(Bank),0)
+        pyxel.text(112,42,"x",7)
+        pyxel.text(117,42,str(Bank),7)
+        if Cookie_nb >= Bank_price_UP:
+            Large_number(112,50,Bank_price_UP,11)
+        else:
+            Large_number(112,50,Bank_price_UP,8)
+
+        if On_Temple_UP == 1:
+            pyxel.blt(88, 64, 0, 32, 128, 16, 16, 0)
+        else:
+            pyxel.blt(88, 64, 0, 16, 128, 16, 16, 0)
+
+        pyxel.text(113,67,"x",0)
+        pyxel.text(118,66,str(Temple),0)
+        pyxel.text(112,67,"x",7)
+        pyxel.text(117,66,str(Temple),7)
+        if Cookie_nb >= Temple_price_UP:
+            Large_number(112,74,Temple_price_UP,11)
+        else:
+            Large_number(112,74,Temple_price_UP,8)
+
+        if On_Wizard_tower_UP == 1:
+            pyxel.blt(88, 88, 0, 32, 128, 16, 16, 0)
+        else:
+            pyxel.blt(88, 88, 0, 16, 128, 16, 16, 0)
+
+        pyxel.text(113,91,"x",0)
+        pyxel.text(118,91,str(Wizard_tower),0)
+        pyxel.text(112,90,"x",7)
+        pyxel.text(117,90,str(Wizard_tower),7)
+        if Cookie_nb >= Wizard_tower_price_UP:
+            Large_number(112,98,Wizard_tower_price_UP,11)
+        else:
+            Large_number(112,98,Wizard_tower_price_UP,8)
+
+
+
 
         #if On_Shipement == 1:
             #pyxel.blt(112, 92, 0, 32, 128, 16, 16, 0)
