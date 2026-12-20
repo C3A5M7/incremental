@@ -68,7 +68,7 @@ On_setting_3=0
 
 #Building
 Clicker=0
-Grandma=0
+Grandma=1
 Farm=0
 Mine=0
 Factory=0
@@ -175,7 +175,10 @@ def buyable_UP(building_UP,building_UP_price,Nb):
     if building_UP_price <= Cookie_nb :
         pyxel.play(0,42)
         Cookie_nb = Cookie_nb - building_UP_price
-        return building_UP*2, int(building_UP_price*10), Nb+1
+        if Nb > 3:
+            return building_UP*10, int(building_UP_price*10), Nb+1
+        else:
+            return building_UP*2, int(building_UP_price*10), Nb+1
     else:
         pyxel.play(0,44)
         return building_UP, building_UP_price, Nb
@@ -244,6 +247,7 @@ def update():
     Seconds = int((Playtime//1)%60)
     Minutes = int((Playtime//60)%60)
     Hours = int(Playtime//3600)
+
 
 
     if Mouse_mode == 1:
@@ -482,9 +486,16 @@ def update():
             Golden_cookie_effect_time = 780
         else:
             Golden_cookie_effect_time = 0
+            Total_CPS = Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
+            Total_CPS = Total_CPS * 900
+            Cookie_nb = Cookie_nb + Total_CPS
+            All_time_cookies = All_time_cookies + Total_CPS
+            Total_CPS = Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
+            
         Active_golden_cookie = 0
         Golden_cookie_last = 0
         
+
 
 
 
@@ -925,8 +936,8 @@ def draw():
         pyxel.text(100,30,"CPS :",7) 
         Large_number(125,30,Total_CPS,7)
 
-        pyxel.text(101,51,"Total Cookies :",0) 
-        pyxel.text(100,50,"Total Cookies :",7) 
+        pyxel.text(101,51,"Baked Cookies :",0) 
+        pyxel.text(100,50,"Baked Cookies :",7) 
         Large_number(100,58,int(All_time_cookies),7)
 
         pyxel.text(101,71,"PlayTime : ",0) 
