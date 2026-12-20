@@ -50,7 +50,12 @@ Golden_cookie_effect_time=0 #77 sec
 Golden_cookie_type = 0 # 1 = X7 2 = X777 for click 3 = Total Cps * 900 secs
 
 
-
+Music = 1
+Sound_effect=1
+Dev_mode=0
+On_setting_1=0
+On_setting_2=0
+On_setting_3=0
 
 #Building
 Clicker=0
@@ -161,7 +166,7 @@ def update():
     global Clicker_mult, Grandma_mult, Farm_mult, Mine_mult, Factory_mult, Bank_mult, Temple_mult, Wizard_tower_mult, Shipement_mult
     global On_Clicker, On_Grandma, On_Farm, On_Mine, On_Factory, On_Bank, On_Temple, On_Wizard_tower, On_Shipement, Upgrade_menu, On_settings, On_Upgrade_bag, Setting_menu, Total_CPS
     global Cookie_per_clic, All_time_cookies, Active_golden_cookie, Golden_cookie_timer, Golden_cookie_last, Golden_cookie_X, Golden_cookie_Y, On_Golden_Cookie
-    global Golden_cookie_effect_time, Golden_cookie_type
+    global Golden_cookie_effect_time, Golden_cookie_type, Music, Sound_effect, Dev_mode, On_setting_1, On_setting_2, On_setting_3
     FrameCount += 1
 
     if FrameCount > 60:
@@ -309,7 +314,7 @@ def update():
         else : 
             Setting_menu = 0
 
-    if On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0 and Setting_menu == 0 and  Golden_cookie_type==2 :
+    if On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0 and Setting_menu == 0 and  Golden_cookie_type==2 and Golden_cookie_effect_time > 0:
         Cookie_nb += Cookie_per_clic*777
         All_time_cookies += Cookie_per_clic*777
     elif On_cookie == 1 and Cursor_click == 1 and Upgrade_menu == 0 and Setting_menu == 0:
@@ -377,6 +382,33 @@ def update():
         if On_Wizard_tower == 1 and Cursor_click == 1:
             Wizard_tower , Wizard_tower_price= buyable(Wizard_tower,Wizard_tower_price)
 
+
+    if Upgrade_menu == 0 and Setting_menu == 1:
+        if Cursor_x+6 > 104 and Cursor_x+6 < 120 and Cursor_y > 35 and Cursor_y < 42:
+            On_setting_1 = 1
+        else : 
+            On_setting_1 = 0
+
+        if Cursor_x+6 > 104 and Cursor_x+6 < 120 and Cursor_y > 75 and Cursor_y < 82:
+            On_setting_2 = 1
+        else : 
+            On_setting_2 = 0
+
+
+    if Upgrade_menu == 0 and Setting_menu == 1:
+        if On_setting_1 == 1 and Cursor_click == 1:
+            if Music == 1 :
+                Music = 0
+            elif Music == 0:
+                Music = 1
+
+        if On_setting_2 == 1 and Cursor_click == 1:
+            if Sound_effect == 1 :
+                Sound_effect = 0
+            elif Sound_effect == 0:
+                Sound_effect = 1
+            
+
     if Golden_cookie_effect_time > 0 and Golden_cookie_type==1 :
         Total_CPS = Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
         Total_CPS = Total_CPS * 7
@@ -395,10 +427,10 @@ def update():
 
     #print(Cookie_nb)
     #print(milk_Level)
-    print((Cursor_x,Cursor_y))
+    print((Cursor_x+6,Cursor_y))
     print((Golden_cookie_X,Golden_cookie_Y))
     print(Golden_cookie_last)
-    print(Golden_cookie_type)
+    print(On_setting_1)
     
     
 
@@ -638,16 +670,53 @@ def draw():
         if Upgrade_menu == 0 and Setting_menu == 0:
             if Golden_cookie_type == 1:
                 pyxel.rect(16,0,74,7,1)
+                pyxel.rect(17,1,72,5,5)
+                pyxel.rect(17,5,72,1,1)
+                pyxel.rect(17,1,72,1,12)
                 pyxel.rect(17,1,Golden_cookie_effect_time/64,5,10)
                 pyxel.rect(17,1,Golden_cookie_effect_time/64,1,7)
                 pyxel.rect(17,5,Golden_cookie_effect_time/64,1,9)
                 pyxel.rectb(16,0,74,7,2)
+                pyxel.text(18,8,"CPS x7",0) 
+                pyxel.text(17,7,"CPS x7",10)
             elif Golden_cookie_type == 2:
                 pyxel.rect(16,0,74,7,1)
-                pyxel.rect(17,1,Golden_cookie_effect_time/6,5,10)
-                pyxel.rect(17,1,Golden_cookie_effect_time/6,1,7)
-                pyxel.rect(17,5,Golden_cookie_effect_time/6,1,9)
+                pyxel.rect(17,1,72,5,5)
+                pyxel.rect(17,5,72,1,1)
+                pyxel.rect(17,1,72,1,12)
+                pyxel.rect(17,1,Golden_cookie_effect_time/10.5,5,10)
+                pyxel.rect(17,1,Golden_cookie_effect_time/10.5,1,7)
+                pyxel.rect(17,5,Golden_cookie_effect_time/10.5,1,9)
                 pyxel.rectb(16,0,74,7,2)
+                pyxel.text(18,8,"Click x777",0) 
+                pyxel.text(17,7,"Click x777",10) 
+
+    if Setting_menu == 1 and Upgrade_menu == 0:
+        if Music == 1:
+            if On_setting_1 == 1:
+                pyxel.blt(104, 32, 0, 0, 176, 16, 16, 12)
+            else:
+                pyxel.blt(104, 32, 0, 0, 160, 16, 16, 12)
+        elif Music == 0:
+            if On_setting_1 == 1:
+                pyxel.blt(104, 32, 0, 16, 176, 16, 16, 12)
+            else:
+                pyxel.blt(104, 32, 0, 16, 160, 16, 16, 12)
+
+        if Sound_effect == 1:
+            if On_setting_2 == 1:
+                pyxel.blt(104, 72, 0, 0, 176, 16, 16, 12)
+            else:
+                pyxel.blt(104, 72, 0, 0, 160, 16, 16, 12)
+        elif Sound_effect == 0:
+            if On_setting_2 == 1:
+                pyxel.blt(104, 72, 0, 16, 176, 16, 16, 12)
+            else:
+                pyxel.blt(104, 72, 0, 16, 160, 16, 16, 12)
+
+
+                
+
 
 
     if Cursor_click == 1 or Cursor_last > 0:
