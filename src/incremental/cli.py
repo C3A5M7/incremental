@@ -47,7 +47,7 @@ All_time_cookies = 0
 On_Upgrade_arrow=0
 
 Active_golden_cookie = 0
-Golden_cookie_timer = 5*60 #5min timer
+Golden_cookie_timer = 5*60*60 #5min timer
 Golden_cookie_last=0 #Time of the cookie on screen
 Golden_cookie_X=0
 Golden_cookie_Y=0
@@ -68,7 +68,7 @@ On_setting_3=0
 
 #Building
 Clicker=0
-Grandma=1
+Grandma=0
 Farm=0
 Mine=0
 Factory=0
@@ -268,8 +268,8 @@ def update():
                 Cursor_y =1
         if pyxel.btn(pyxel.KEY_DOWN):
             Cursor_y += 2
-            if Cursor_y > 104:
-                Cursor_y =104
+            if Cursor_y > 110:
+                Cursor_y =110
     if On_Upgrade_bag == 1 and Cursor_click == 1 and Setting_menu == 0  or On_Upgrade_bag == 2 and Cursor_click == 1 and Setting_menu == 0:
         if Upgrade_menu == 0:
             Upgrade_menu = 1
@@ -597,7 +597,7 @@ def update():
     print((Cursor_x+6,Cursor_y))
     print((Golden_cookie_X,Golden_cookie_Y))
     print(Upgrade_menu)
-    print(On_Upgrade_arrow)
+    print(Golden_cookie_timer)
     
     
 
