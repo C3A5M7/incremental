@@ -955,9 +955,9 @@ def draw():
         pyxel.text(115,78,str(int(Minutes)),7)
         pyxel.text(130,78,str(int(Seconds)),7)
 
-        pyxel.text(101,91,"Cookies Per Click :",0) 
-        pyxel.text(100,90,"Cookies Per Click :",7) 
-        Large_number(100,98,int(Cookie_per_clic),7)
+        pyxel.text(101,89,"Click power :",0) 
+        pyxel.text(100,88,"Click power :",7) 
+        Large_number(100,96,int(Cookie_per_clic),7)
         if FrameCount > 30:
             pyxel.text(108,79,":",0)
             pyxel.text(124,79,":",0)
