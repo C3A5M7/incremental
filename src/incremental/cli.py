@@ -163,24 +163,28 @@ Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + 
 def buyable(building,building_price):
     global Cookie_nb
     if building_price <= Cookie_nb :
-        pyxel.play(0,42)
+        if Sound_effect == 1:
+            pyxel.play(0,42)
         Cookie_nb = Cookie_nb - building_price
         return building+1, int(building_price*1.15)
     else:
-        pyxel.play(0,44)
+        if Sound_effect == 1:
+            pyxel.play(0,44)
         return building, building_price
 
 def buyable_UP(building_UP,building_UP_price,Nb):
     global Cookie_nb
     if building_UP_price <= Cookie_nb :
-        pyxel.play(0,42)
+        if Sound_effect == 1:
+            pyxel.play(0,42)
         Cookie_nb = Cookie_nb - building_UP_price
         if Nb > 3:
             return building_UP*10, int(building_UP_price*10), Nb+1
         else:
-            return building_UP*2, int(building_UP_price*10), Nb+1
+            return building_UP*2, int(building_UP_price*5), Nb+1
     else:
-        pyxel.play(0,44)
+        if Sound_effect == 1:
+            pyxel.play(0,44)
         return building_UP, building_UP_price, Nb
         
 def Update_Cookies(Tot_Cps):
@@ -240,7 +244,7 @@ def update():
         Golden_cookie_X = randint(30,130)
         Golden_cookie_Y = randint(30,90)
         Active_golden_cookie = 1
-        Golden_cookie_timer = 500*60
+        Golden_cookie_timer = 5*60*60
         Golden_cookie_last = 600
 
     Playtime = time() - Start_time
@@ -248,7 +252,8 @@ def update():
     Minutes = int((Playtime//60)%60)
     Hours = int(Playtime//3600)
 
-
+    if Clicker > 0:
+        Cookie_per_clic=Clicker
 
     if Mouse_mode == 1:
         Cursor_x = pyxel.mouse_x - 6
@@ -461,10 +466,10 @@ def update():
         if milk_state > 7:
             milk_state = 0
 
-    if Cookie_nb / 1000 > 120 - milk_Level :
-        milk_Level = 120 - int(Cookie_nb / 1000)
-        if milk_Level < 104:
-            milk_Level = 104
+    
+    milk_Level = 120 - int(All_time_cookies / 1000)
+    if milk_Level < 104:
+        milk_Level = 104
 
     if Cookie_nb > 100000:
         exposant = True
@@ -478,7 +483,8 @@ def update():
 
 
     if On_Golden_Cookie == 1 and Upgrade_menu == 0 and Setting_menu == 0 and Golden_cookie_effect_time < 0 and Cursor_click == 1:
-        pyxel.play(0,41)
+        if Sound_effect == 1:
+            pyxel.play(0,41)
         Golden_cookie_type = randint(1,3)
         if Golden_cookie_type == 1:   
             Golden_cookie_effect_time = 4620
@@ -948,6 +954,10 @@ def draw():
         pyxel.text(100,78,str(int(Hours)),7)
         pyxel.text(115,78,str(int(Minutes)),7)
         pyxel.text(130,78,str(int(Seconds)),7)
+
+        pyxel.text(101,91,"Cookies Per Click :",0) 
+        pyxel.text(100,90,"Cookies Per Click :",7) 
+        Large_number(100,98,int(Cookie_per_clic),7)
         if FrameCount > 30:
             pyxel.text(108,79,":",0)
             pyxel.text(124,79,":",0)
