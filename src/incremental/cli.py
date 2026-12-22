@@ -158,6 +158,20 @@ On_Shipement_UP=0
 Upgrade_menu=0
 Setting_menu=0
 
+Clicker_Save = [Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP]
+Grandma_Save = [Grandma,Grandma_price,Grandma_CPS,Grandma_mult,Nb_Grandma_UP,Grandma_price_UP]
+Farm_Save = [Farm,Farm_price,Farm_CPS,Farm_mult,Nb_Farm_UP,Farm_price_UP]
+Mine_Save = [Mine,Mine_price,Mine_CPS,Mine_mult,Nb_Mine_UP,Mine_price_UP]
+Factory_Save = [Factory,Factory_price,Factory_CPS,Factory_mult,Nb_Factory_UP,Factory_price_UP]
+Bank_Save = [Bank,Bank_price,Bank_CPS,Bank_mult,Nb_Bank_UP,Bank_price_UP]
+Temple_Save = [Temple,Temple_price,Temple_CPS,Temple_mult,Nb_Temple_UP,Temple_price_UP]
+Wizard_tower_Save = [Wizard_tower,Wizard_tower_price,Wizard_tower_CPS,Wizard_tower_mult,Nb_Clicker_UP,Wizard_tower_price_UP]
+Shipement_Save = [Shipement,Shipement_price,Shipement_CPS,Shipement_mult,Nb_Shipement_UP,Shipement_price_UP]
+
+Save = [milk_state,Cookie_nb,CookiePerSecond,Cookie_per_clic,Start_time,Playtime,Seconds,Minutes,Hours,All_time_cookies,Music,Sound_effect,]
+
+
+
 Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
 
 def buyable(building,building_price):
@@ -1013,6 +1027,16 @@ def draw():
                 pyxel.text(17,7,"Click x777",10) 
 
     if Setting_menu == 1 and Upgrade_menu == 0:
+
+        pyxel.text(50,37,"Music",7) 
+        pyxel.text(50,77,"Sound Effect",7) 
+
+
+
+
+
+
+
         if Music == 1:
             if On_setting_1 == 1:
                 pyxel.blt(104, 32, 0, 0, 176, 16, 16, 12)
