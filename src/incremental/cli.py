@@ -36,6 +36,7 @@ exposant_temp=0
 On_settings=0
 On_Upgrade_bag=0
 
+
 Start_time = time()
 Playtime = 0
 Seconds=0
@@ -168,8 +169,11 @@ Temple_Save = [Temple,Temple_price,Temple_CPS,Temple_mult,Nb_Temple_UP,Temple_pr
 Wizard_tower_Save = [Wizard_tower,Wizard_tower_price,Wizard_tower_CPS,Wizard_tower_mult,Nb_Clicker_UP,Wizard_tower_price_UP]
 Shipement_Save = [Shipement,Shipement_price,Shipement_CPS,Shipement_mult,Nb_Shipement_UP,Shipement_price_UP]
 
-Save = [milk_state,Cookie_nb,CookiePerSecond,Cookie_per_clic,Start_time,Playtime,Seconds,Minutes,Hours,All_time_cookies,Music,Sound_effect,]
+Save = [milk_state,Cookie_nb,CookiePerSecond,Cookie_per_clic,Start_time,Playtime,Seconds,Minutes,Hours,All_time_cookies,Music,Sound_effect,Clicker_Save,Grandma_Save,Farm_Save,Mine_Save,Factory_Save,Bank_Save,Temple_Save,Wizard_tower_Save,Shipement_Save]
 
+
+On_save=0
+On_load=0
 
 
 Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
@@ -245,6 +249,7 @@ def update():
     global On_Clicker_UP, On_Grandma_UP, On_Farm_UP, On_Mine_UP, On_Factory_UP, On_Bank_UP, On_Temple_UP, On_Wizard_tower_UP, On_Shipement_UP
     global Clicker_price_UP, Grandma_price_UP, Farm_price_UP, Mine_price_UP, Factory_price_UP, Bank_price_UP, Temple_price_UP, Wizard_tower_price_UP, Shipement_price_UP
     global Nb_Clicker_UP, Nb_Grandma_UP, Nb_Farm_UP, Nb_Mine_UP, Nb_Factory_UP, Nb_Bank_UP, Nb_Temple_UP, Nb_Wizard_UP, Nb_Shipement_UP
+    global On_save, On_load
     FrameCount += 1
 
     if FrameCount > 60:
@@ -581,6 +586,16 @@ def update():
         else : 
             On_setting_2 = 0
 
+        if Cursor_x+6 > 24 and Cursor_x+6 < 40 and Cursor_y > 96 and Cursor_y < 112:
+            On_save = 1
+        else:
+            On_save = 0
+
+        if Cursor_x+6 > 48 and Cursor_x+6 < 64 and Cursor_y > 96 and Cursor_y < 112:
+            On_load = 1
+        else:
+            On_load = 0
+
 
     if Upgrade_menu == 0 and Setting_menu == 1:
         if On_setting_1 == 1 and Cursor_click == 1:
@@ -617,7 +632,7 @@ def update():
     print((Cursor_x+6,Cursor_y))
     print((Golden_cookie_X,Golden_cookie_Y))
     print(Upgrade_menu)
-    print(Golden_cookie_timer)
+    print((On_save,On_load))
     
     
 
@@ -1065,8 +1080,12 @@ def draw():
     if Setting_menu == 0 and Upgrade_menu == 2 and On_Upgrade_arrow == 1:
             pyxel.blt(128, 104, 0, 128, 144, 16, 16, 12)
 
+    if Setting_menu == 1 and Upgrade_menu == 0 and On_save == 1:
+        pyxel.blt(24, 96, 0, 16, 192, 16, 16, 12)
 
-                
+    if Setting_menu == 1 and Upgrade_menu == 0 and On_load == 1:
+        pyxel.blt(48, 96, 0, 48, 192, 16, 16, 12)
+                    
 
 
 
