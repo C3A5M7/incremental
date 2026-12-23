@@ -1,10 +1,14 @@
 import pyxel
 from random import *
 from time import *
+import json
+from pathlib import Path
 
 pyxel.init(160, 120, "Incremental", 60) # setup window
-
 pyxel.load("Sprite.pyxres")
+
+SAVE_DIR = Path(pyxel.user_data_dir("C3A5M7", "Incremental"))
+SAVE_FILE = SAVE_DIR / "savegame.json"
 
 Cookie_x = 16
 Cookie_y = 44
@@ -229,106 +233,123 @@ def Large_number(X,Y,Number,Color):
         pyxel.text(X+1,Y+1,str(round(Number,1)),0)
         pyxel.text(X,Y,str(round(Number,1)),Color)
 
+def save(state: dict):
+    SAVE_DIR.mkdir(parents=True, exist_ok=True)
+    tmp_file = SAVE_FILE.with_suffix(".tmp")
+    tmp_file.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    tmp_file.replace(SAVE_FILE)
+    print(SAVE_DIR)
+    print(SAVE_FILE)
+
+def load():
+    print(SAVE_DIR)
+    print(SAVE_FILE)
+    if not SAVE_FILE.exists():
+        return None
+    try:
+        return json.loads(SAVE_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
 
     
-def load_save(Save_text):
-    global Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save, Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save 
-    global Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP
-    global Grandma,Grandma_price,Grandma_CPS,Grandma_mult,Nb_Grandma_UP,Grandma_price_UP
-    global Farm,Farm_price,Farm_CPS,Farm_mult,Nb_Farm_UP,Farm_price_UP
-    global Mine,Mine_price,Mine_CPS,Mine_mult,Nb_Mine_UP,Mine_price_UP
-    global Factory,Factory_price,Factory_CPS,Factory_mult,Nb_Factory_UP,Factory_price_UP
-    global Bank,Bank_price,Bank_CPS,Bank_mult,Nb_Bank_UP,Bank_price_UP
-    global Temple,Temple_price,Temple_CPS,Temple_mult,Nb_Temple_UP,Temple_price_UP
-    global Wizard_tower,Wizard_tower_price,Wizard_tower_CPS,Wizard_tower_mult,Nb_Wizard_UP,Wizard_tower_price_UP
-    global Shipement,Shipement_price,Shipement_CPS,Shipement_mult,Nb_Shipement_UP,Shipement_price_UP
-    global milk_state,Cookie_nb,CookiePerSecond,Cookie_per_clic,Start_time,Playtime,Seconds,Minutes,Hours,All_time_cookies,Music,Sound_effect
+# def load_save(Save_text):
+#     global Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save, Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save 
+#     global Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP
+#     global Grandma,Grandma_price,Grandma_CPS,Grandma_mult,Nb_Grandma_UP,Grandma_price_UP
+#     global Farm,Farm_price,Farm_CPS,Farm_mult,Nb_Farm_UP,Farm_price_UP
+#     global Mine,Mine_price,Mine_CPS,Mine_mult,Nb_Mine_UP,Mine_price_UP
+#     global Factory,Factory_price,Factory_CPS,Factory_mult,Nb_Factory_UP,Factory_price_UP
+#     global Bank,Bank_price,Bank_CPS,Bank_mult,Nb_Bank_UP,Bank_price_UP
+#     global Temple,Temple_price,Temple_CPS,Temple_mult,Nb_Temple_UP,Temple_price_UP
+#     global Wizard_tower,Wizard_tower_price,Wizard_tower_CPS,Wizard_tower_mult,Nb_Wizard_UP,Wizard_tower_price_UP
+#     global Shipement,Shipement_price,Shipement_CPS,Shipement_mult,Nb_Shipement_UP,Shipement_price_UP
+#     global milk_state,Cookie_nb,CookiePerSecond,Cookie_per_clic,Start_time,Playtime,Seconds,Minutes,Hours,All_time_cookies,Music,Sound_effect
 
-    milk_state = Save_text[0]
-    Cookie_nb = Save_text[1]
-    CookiePerSecond = Save_text[2]
-    Cookie_per_clic = Save_text[3]
-    Start_time = Save_text[4]
-    Playtime = Save_text[5]
-    Seconds = Save_text[6]
-    Minutes = Save_text[7]
-    Hours = Save_text[8]
-    All_time_cookies = Save_text[9]
-    Music = Save_text[10]
-    Sound_effect = Save_text[11]
+#     milk_state = Save_text[0]
+#     Cookie_nb = Save_text[1]
+#     CookiePerSecond = Save_text[2]
+#     Cookie_per_clic = Save_text[3]
+#     Start_time = Save_text[4]
+#     Playtime = Save_text[5]
+#     Seconds = Save_text[6]
+#     Minutes = Save_text[7]
+#     Hours = Save_text[8]
+#     All_time_cookies = Save_text[9]
+#     Music = Save_text[10]
+#     Sound_effect = Save_text[11]
 
-    Clicker_Save = Save_text[12]
-    Grandma_Save = Save_text[13]
-    Farm_Save = Save_text[14]
-    Mine_Save = Save_text[15]
-    Factory_Save = Save_text[16]
-    Bank_Save = Save_text[17]
-    Temple_Save = Save_text[18]
-    Wizard_tower_Save = Save_text[19]
-    Shipement_Save = Save_text[20]
+#     Clicker_Save = Save_text[12]
+#     Grandma_Save = Save_text[13]
+#     Farm_Save = Save_text[14]
+#     Mine_Save = Save_text[15]
+#     Factory_Save = Save_text[16]
+#     Bank_Save = Save_text[17]
+#     Temple_Save = Save_text[18]
+#     Wizard_tower_Save = Save_text[19]
+#     Shipement_Save = Save_text[20]
 
-    Clicker = Clicker_Save[0]
-    Clicker_price = Clicker_Save[1]
-    Clicker_CPS = Clicker_Save[2]
-    Clicker_mult = Clicker_Save[3]
-    Nb_Clicker_UP = Clicker_Save[4]
-    Clicker_price_UP = Clicker_Save[5]
+#     Clicker = Clicker_Save[0]
+#     Clicker_price = Clicker_Save[1]
+#     Clicker_CPS = Clicker_Save[2]
+#     Clicker_mult = Clicker_Save[3]
+#     Nb_Clicker_UP = Clicker_Save[4]
+#     Clicker_price_UP = Clicker_Save[5]
 
-    Grandma = Grandma_Save[0]
-    Grandma_price = Grandma_Save[1]
-    Grandma_CPS = Grandma_Save[2]
-    Grandma_mult = Grandma_Save[3]
-    Nb_Grandma_UP = Grandma_Save[4]
-    Grandma_price_UP = Grandma_Save[5]
+#     Grandma = Grandma_Save[0]
+#     Grandma_price = Grandma_Save[1]
+#     Grandma_CPS = Grandma_Save[2]
+#     Grandma_mult = Grandma_Save[3]
+#     Nb_Grandma_UP = Grandma_Save[4]
+#     Grandma_price_UP = Grandma_Save[5]
 
-    Farm = Farm_Save[0]
-    Farm_price = Farm_Save[1]
-    Farm_CPS = Farm_Save[2]
-    Farm_mult = Farm_Save[3]
-    Nb_Farm_UP = Farm_Save[4]
-    Farm_price_UP = Farm_Save[5]
+#     Farm = Farm_Save[0]
+#     Farm_price = Farm_Save[1]
+#     Farm_CPS = Farm_Save[2]
+#     Farm_mult = Farm_Save[3]
+#     Nb_Farm_UP = Farm_Save[4]
+#     Farm_price_UP = Farm_Save[5]
 
-    Mine = Mine_Save[0]
-    Mine_price = Mine_Save[1]
-    Mine_CPS = Mine_Save[2]
-    Mine_mult = Mine_Save[3]
-    Nb_Mine_UP = Mine_Save[4]
-    Mine_price_UP = Mine_Save[5]
+#     Mine = Mine_Save[0]
+#     Mine_price = Mine_Save[1]
+#     Mine_CPS = Mine_Save[2]
+#     Mine_mult = Mine_Save[3]
+#     Nb_Mine_UP = Mine_Save[4]
+#     Mine_price_UP = Mine_Save[5]
 
-    Factory = Factory_Save[0]
-    Factory_price = Factory_Save[1]
-    Factory_CPS = Factory_Save[2]
-    Factory_mult = Factory_Save[3]
-    Nb_Factory_UP = Factory_Save[4]
-    Factory_price_UP = Factory_Save[5]
+#     Factory = Factory_Save[0]
+#     Factory_price = Factory_Save[1]
+#     Factory_CPS = Factory_Save[2]
+#     Factory_mult = Factory_Save[3]
+#     Nb_Factory_UP = Factory_Save[4]
+#     Factory_price_UP = Factory_Save[5]
 
-    Bank = Bank_Save[0]
-    Bank_price = Bank_Save[1]
-    Bank_CPS = Bank_Save[2]
-    Bank_mult = Bank_Save[3]
-    Nb_Bank_UP = Bank_Save[4]
-    Bank_price_UP = Bank_Save[5]
+#     Bank = Bank_Save[0]
+#     Bank_price = Bank_Save[1]
+#     Bank_CPS = Bank_Save[2]
+#     Bank_mult = Bank_Save[3]
+#     Nb_Bank_UP = Bank_Save[4]
+#     Bank_price_UP = Bank_Save[5]
 
-    Temple = Temple_Save[0]
-    Temple_price = Temple_Save[1]
-    Temple_CPS = Temple_Save[2]
-    Temple_mult = Temple_Save[3]
-    Nb_Temple_UP = Temple_Save[4]
-    Temple_price_UP = Temple_Save[5]
+#     Temple = Temple_Save[0]
+#     Temple_price = Temple_Save[1]
+#     Temple_CPS = Temple_Save[2]
+#     Temple_mult = Temple_Save[3]
+#     Nb_Temple_UP = Temple_Save[4]
+#     Temple_price_UP = Temple_Save[5]
 
-    Wizard_tower = Wizard_tower_Save[0]
-    Wizard_tower_price = Wizard_tower_Save[1]
-    Wizard_tower_CPS = Wizard_tower_Save[2]
-    Wizard_tower_mult = Wizard_tower_Save[3]
-    Nb_Wizard_UP = Wizard_tower_Save[4]
-    Wizard_tower_price_UP = Wizard_tower_Save[5]
+#     Wizard_tower = Wizard_tower_Save[0]
+#     Wizard_tower_price = Wizard_tower_Save[1]
+#     Wizard_tower_CPS = Wizard_tower_Save[2]
+#     Wizard_tower_mult = Wizard_tower_Save[3]
+#     Nb_Wizard_UP = Wizard_tower_Save[4]
+#     Wizard_tower_price_UP = Wizard_tower_Save[5]
 
-    Shipement = Shipement_Save[0]
-    Shipement_price = Shipement_Save[1]
-    Shipement_CPS = Shipement_Save[2]
-    Shipement_mult = Shipement_Save[3]
-    Nb_Shipement_UP = Shipement_Save[4]
-    Shipement_price_UP = Shipement_Save[5]
+#     Shipement = Shipement_Save[0]
+#     Shipement_price = Shipement_Save[1]
+#     Shipement_CPS = Shipement_Save[2]
+#     Shipement_mult = Shipement_Save[3]
+#     Nb_Shipement_UP = Shipement_Save[4]
+#     Shipement_price_UP = Shipement_Save[5]
 
 
 
@@ -352,6 +373,8 @@ def update():
     global Clicker_price_UP, Grandma_price_UP, Farm_price_UP, Mine_price_UP, Factory_price_UP, Bank_price_UP, Temple_price_UP, Wizard_tower_price_UP, Shipement_price_UP
     global Nb_Clicker_UP, Nb_Grandma_UP, Nb_Farm_UP, Nb_Mine_UP, Nb_Factory_UP, Nb_Bank_UP, Nb_Temple_UP, Nb_Wizard_UP, Nb_Shipement_UP
     global On_save, On_load, Save, Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save, Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save
+    global Clicker_CPS, Grandma_CPS, Farm_CPS, Mine_CPS, Factory_CPS, Bank_CPS, Temple_CPS, Wizard_tower_CPS, Shipement_CPS
+
     FrameCount += 1
 
     if FrameCount > 60:
@@ -698,21 +721,46 @@ def update():
         else:
             On_load = 0
 
-    if On_save == 1 and Cursor_click == 1 :
-        Clicker_Save = [Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP]
-        Grandma_Save = [Grandma,Grandma_price,Grandma_CPS,Grandma_mult,Nb_Grandma_UP,Grandma_price_UP]
-        Farm_Save = [Farm,Farm_price,Farm_CPS,Farm_mult,Nb_Farm_UP,Farm_price_UP]
-        Mine_Save = [Mine,Mine_price,Mine_CPS,Mine_mult,Nb_Mine_UP,Mine_price_UP]
-        Factory_Save = [Factory,Factory_price,Factory_CPS,Factory_mult,Nb_Factory_UP,Factory_price_UP]
-        Bank_Save = [Bank,Bank_price,Bank_CPS,Bank_mult,Nb_Bank_UP,Bank_price_UP]
-        Temple_Save = [Temple,Temple_price,Temple_CPS,Temple_mult,Nb_Temple_UP,Temple_price_UP]
-        Wizard_tower_Save = [Wizard_tower,Wizard_tower_price,Wizard_tower_CPS,Wizard_tower_mult,Nb_Clicker_UP,Wizard_tower_price_UP]
-        Shipement_Save = [Shipement,Shipement_price,Shipement_CPS,Shipement_mult,Nb_Shipement_UP,Shipement_price_UP]
+    if On_save == 1 and Cursor_click == 1:
+        Clicker_Save = [Clicker, Clicker_price, Clicker_CPS, Clicker_mult, Nb_Clicker_UP, Clicker_price_UP]
+        Grandma_Save = [Grandma, Grandma_price, Grandma_CPS, Grandma_mult, Nb_Grandma_UP, Grandma_price_UP]
+        Farm_Save = [Farm, Farm_price, Farm_CPS, Farm_mult, Nb_Farm_UP, Farm_price_UP]
+        Mine_Save = [Mine, Mine_price, Mine_CPS, Mine_mult, Nb_Mine_UP, Mine_price_UP]
+        Factory_Save = [Factory, Factory_price, Factory_CPS, Factory_mult, Nb_Factory_UP, Factory_price_UP]
+        Bank_Save = [Bank, Bank_price, Bank_CPS, Bank_mult, Nb_Bank_UP, Bank_price_UP]
+        Temple_Save = [Temple, Temple_price, Temple_CPS, Temple_mult, Nb_Temple_UP, Temple_price_UP]
+        Wizard_tower_Save = [Wizard_tower, Wizard_tower_price, Wizard_tower_CPS, Wizard_tower_mult, Nb_Wizard_UP, Wizard_tower_price_UP]
+        Shipement_Save = [Shipement, Shipement_price, Shipement_CPS, Shipement_mult, Nb_Shipement_UP, Shipement_price_UP]
 
-        Save = [milk_state,Cookie_nb,CookiePerSecond,Cookie_per_clic,Start_time,Playtime,Seconds,Minutes,Hours,All_time_cookies,Music,Sound_effect,Clicker_Save,Grandma_Save,Farm_Save,Mine_Save,Factory_Save,Bank_Save,Temple_Save,Wizard_tower_Save,Shipement_Save]
+        Save = [
+            milk_state, Cookie_nb, CookiePerSecond, Cookie_per_clic,
+            Start_time, Playtime, Seconds, Minutes, Hours, All_time_cookies,
+            Music, Sound_effect,
+            Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save,
+            Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save
+        ]
+        save(Save)
 
-    if On_load == 1 and Cursor_click == 1 :
-        pass
+    if On_load == 1 and Cursor_click == 1:
+        loaded = load()
+        if loaded is not None:
+            (
+                milk_state, Cookie_nb, CookiePerSecond, Cookie_per_clic,
+                Start_time, Playtime, Seconds, Minutes, Hours, All_time_cookies,
+                Music, Sound_effect,
+                Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save,
+                Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save
+            ) = loaded
+
+            Clicker, Clicker_price, Clicker_CPS, Clicker_mult, Nb_Clicker_UP, Clicker_price_UP = Clicker_Save
+            Grandma, Grandma_price, Grandma_CPS, Grandma_mult, Nb_Grandma_UP, Grandma_price_UP = Grandma_Save
+            Farm, Farm_price, Farm_CPS, Farm_mult, Nb_Farm_UP, Farm_price_UP = Farm_Save
+            Mine, Mine_price, Mine_CPS, Mine_mult, Nb_Mine_UP, Mine_price_UP = Mine_Save
+            Factory, Factory_price, Factory_CPS, Factory_mult, Nb_Factory_UP, Factory_price_UP = Factory_Save
+            Bank, Bank_price, Bank_CPS, Bank_mult, Nb_Bank_UP, Bank_price_UP = Bank_Save
+            Temple, Temple_price, Temple_CPS, Temple_mult, Nb_Temple_UP, Temple_price_UP = Temple_Save
+            Wizard_tower, Wizard_tower_price, Wizard_tower_CPS, Wizard_tower_mult, Nb_Wizard_UP, Wizard_tower_price_UP = Wizard_tower_Save
+            Shipement, Shipement_price, Shipement_CPS, Shipement_mult, Nb_Shipement_UP, Shipement_price_UP = Shipement_Save
 
 
     if Upgrade_menu == 0 and Setting_menu == 1:
@@ -747,10 +795,10 @@ def update():
 
     #print(Cookie_nb)
     #print(milk_Level)
-    print((Cursor_x+6,Cursor_y))
-    print((Golden_cookie_X,Golden_cookie_Y))
-    print(Upgrade_menu)
-    print((On_save,On_load))
+    #print((Cursor_x+6,Cursor_y))
+    #print((Golden_cookie_X,Golden_cookie_Y))
+    #print(Upgrade_menu)
+    #print((On_save,On_load))
     
     
 
