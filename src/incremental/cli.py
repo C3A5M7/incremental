@@ -61,7 +61,7 @@ On_Golden_Cookie=0
 
 Golden_cookie_effect_time=0 #77 sec
 
-Golden_cookie_type = 0 # 1 = X7 2 = X777 for click 3 = Total Cps * 900 secs
+Golden_cookie_type = 0 # 1 = X7 2 = X777 for click 3 = Total Cps * 900 secs 4 = Building nb * CPS
 
 
 Music = 1
@@ -104,7 +104,7 @@ Temple_CPS=7800
 Wizard_tower_CPS=44000
 Shipement_CPS=260000
 
-
+Golden_cookie_building = 0
 
 
 
@@ -267,7 +267,7 @@ def update():
     global Nb_Clicker_UP, Nb_Grandma_UP, Nb_Farm_UP, Nb_Mine_UP, Nb_Factory_UP, Nb_Bank_UP, Nb_Temple_UP, Nb_Wizard_UP, Nb_Shipement_UP
     global On_save, On_load, Save, Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save, Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save
     global Clicker_CPS, Grandma_CPS, Farm_CPS, Mine_CPS, Factory_CPS, Bank_CPS, Temple_CPS, Wizard_tower_CPS, Shipement_CPS
-
+    global Golden_cookie_building
     FrameCount += 1
 
     if FrameCount > 60:
@@ -498,6 +498,8 @@ def update():
         Cookie_nb += Cookie_per_clic
         All_time_cookies += Cookie_per_clic
 
+
+
     if FrameCount % 15 == 1:
         milk_state += 1
         if milk_state > 7:
@@ -522,11 +524,13 @@ def update():
     if On_Golden_Cookie == 1 and Upgrade_menu == 0 and Setting_menu == 0 and Golden_cookie_effect_time < 0 and Cursor_click == 1:
         if Sound_effect == 1:
             pyxel.play(0,41)
-        Golden_cookie_type = randint(1,3)
+        Golden_cookie_type = randint(1,4)
         if Golden_cookie_type == 1:   
             Golden_cookie_effect_time = 4620
         elif Golden_cookie_type == 2:
             Golden_cookie_effect_time = 780
+        elif Golden_cookie_type == 4:
+            Golden_cookie_effect_time = 1800
         else:
             Golden_cookie_effect_time = 0
             Total_CPS = Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
@@ -673,6 +677,27 @@ def update():
     if Golden_cookie_effect_time > 0 and Golden_cookie_type==1 :
         Total_CPS = Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
         Total_CPS = Total_CPS * 7
+    elif Golden_cookie_effect_time > 0 and Golden_cookie_type==4 :
+        Total_CPS = Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
+        Golden_cookie_building = randint(1,8)
+        if Golden_cookie_building == 1 and Clicker > 10:
+            Total_CPS = Total_CPS * Clicker / 10
+        if Golden_cookie_building == 2 and Grandma > 10:
+            Total_CPS = Total_CPS * Grandma / 10
+        if Golden_cookie_building == 3 and Farm > 10:
+            Total_CPS = Total_CPS * Farm / 10
+        if Golden_cookie_building == 4 and Mine > 10:
+            Total_CPS = Total_CPS * Mine / 10
+        if Golden_cookie_building == 5 and Factory > 10:
+            Total_CPS = Total_CPS * Factory / 10
+        if Golden_cookie_building == 6 and Bank > 10:
+            Total_CPS = Total_CPS * Bank / 10
+        if Golden_cookie_building == 7 and Temple > 10:
+            Total_CPS = Total_CPS * Temple / 10
+        if Golden_cookie_building == 8 and Wizard_tower > 10:
+            Total_CPS = Total_CPS * Wizard_tower / 10
+
+                
     else:
         Total_CPS=Clicker_CPS*Clicker*Clicker_mult + Grandma_CPS*Grandma*Grandma_mult + Farm_CPS*Farm*Farm_mult + Mine_CPS*Mine*Mine_mult + Factory_CPS*Factory*Factory_mult + Bank_CPS*Bank*Bank_mult + Temple_CPS*Temple*Temple_mult + Wizard_tower_CPS*Wizard_tower*Wizard_tower_mult + Shipement_CPS*Shipement*Shipement_mult
     Update_Cookies(Total_CPS)
