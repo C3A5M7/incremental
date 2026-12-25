@@ -61,7 +61,7 @@ On_Golden_Cookie=0
 
 Golden_cookie_effect_time=0 #77 sec
 
-Golden_cookie_type = 0 # 1 = X7 2 = X777 for click 3 = Total Cps * 900 secs 4 = Building nb * CPS
+Golden_cookie_type = 0 # 1 = X7 2 = X777 for click 3 = Total Cps * 900 secs for 4 = Building nb * CPS
 
 
 Music = 1
@@ -162,6 +162,8 @@ On_Shipement_UP=0
 
 Upgrade_menu=0
 Setting_menu=0
+Scroll_wheel=0
+last_scroll=0
 
 Clicker_Save = [Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP]
 Grandma_Save = [Grandma,Grandma_price,Grandma_CPS,Grandma_mult,Nb_Grandma_UP,Grandma_price_UP]
@@ -267,7 +269,7 @@ def update():
     global Nb_Clicker_UP, Nb_Grandma_UP, Nb_Farm_UP, Nb_Mine_UP, Nb_Factory_UP, Nb_Bank_UP, Nb_Temple_UP, Nb_Wizard_UP, Nb_Shipement_UP
     global On_save, On_load, Save, Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save, Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save
     global Clicker_CPS, Grandma_CPS, Farm_CPS, Mine_CPS, Factory_CPS, Bank_CPS, Temple_CPS, Wizard_tower_CPS, Shipement_CPS
-    global Golden_cookie_building
+    global Golden_cookie_building,Scroll_wheel,last_scroll
     FrameCount += 1
 
     if FrameCount > 60:
@@ -354,6 +356,13 @@ def update():
 
     elif On_Upgrade_arrow == 1 and Upgrade_menu == 2 and Setting_menu == 0 and Cursor_click == 1:
         Upgrade_menu = 0
+
+    if pyxel.btnp(pyxel.KEY_S):
+        if Scroll_wheel == 1:
+            Scroll_wheel=0
+        elif Scroll_wheel == 0:
+            Scroll_wheel = 1
+
 
     
 
@@ -474,6 +483,14 @@ def update():
             pyxel.play(0,40)
     else:
         Cursor_click = 0
+
+    if Scroll_wheel == 1:
+        if pyxel.mouse_wheel != 0:
+            Cursor_click = 1
+            Cursor_last = 6
+            if Sound_effect == 1:
+                pyxel.play(0,40)
+
 
     Cursor_last -=1
 
@@ -711,7 +728,7 @@ def update():
 
 
 
-    #print(Cookie_nb)
+    print(last_scroll)
     #print(milk_Level)
     #print((Cursor_x+6,Cursor_y))
     #print((Golden_cookie_X,Golden_cookie_Y))
